@@ -1,7 +1,7 @@
 
 "use strict";
 
-const CACHE_NAME = "auvyqo-v2";
+const CACHE_NAME = "auvyqo-v3";
 
 const APP_FILES = [
   "./",
@@ -91,7 +91,7 @@ self.addEventListener("fetch", event => {
 
         if (request.mode === "navigate") {
           return (
-            await caches.match("./dashboard.html")
+            await caches.match("./index.html")
           ) || new Response("You are offline.", {
             status: 503,
             headers: { "Content-Type": "text/plain" }

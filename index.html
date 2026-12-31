@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+
 <script>
 /* AUVYQO SMART APP STARTUP */
 
@@ -13,6 +14,7 @@
     window.matchMedia("(display-mode: window-controls-overlay)").matches ||
     window.navigator.standalone === true;
 
+  // Normal browser visitors should see the homepage.
   if (!isInstalled) return;
 
   let profile = null;
@@ -25,12 +27,23 @@
     console.error("Auvyqo profile error:", error);
   }
 
-  if (
-    profile &&
+  // Validate all required profile details.
+  const validClasses = [
+    "6", "7", "8", "9", "10", "11", "12"
+  ];
+
+  const isValidProfile =
+    profile !== null &&
     typeof profile === "object" &&
     typeof profile.firstName === "string" &&
-    profile.firstName.trim() !== ""
-  ) {
+    profile.firstName.trim() !== "" &&
+    typeof profile.lastName === "string" &&
+    profile.lastName.trim() !== "" &&
+    validClasses.includes(String(profile.studentClass)) &&
+    typeof profile.board === "string" &&
+    profile.board.trim() !== "";
+
+  if (isValidProfile) {
     window.location.replace("./dashboard.html");
   } else {
     window.location.replace("./onboarding.html");
