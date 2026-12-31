@@ -12,7 +12,7 @@
   "theme_color": "#090b16",
   "icons": [
     {
-      "src": "./icon/auvyqo-icon.png",
+      "src": "./auvyqo-icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
