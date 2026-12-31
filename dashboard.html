@@ -248,6 +248,15 @@ footer{text-align:center;padding:30px 0 5px;color:var(--muted);font-size:10px;li
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Auvyqo is ready to install!"))
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
+</script>
 
 <body>
 <aside class="sidebar" id="sidebar">
@@ -276,7 +285,10 @@ footer{text-align:center;padding:30px 0 5px;color:var(--muted);font-size:10px;li
   <div class="breadcrumb">Workspace / <b>Dashboard</b></div>
  </div>
  <div class="top-actions">
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end">
   <span class="breadcrumb" id="todayDate"></span>
+  <span class="breadcrumb" id="todayTime" style="color:var(--cyan);font-weight:700;min-width:75px;text-align:right"></span>
+</div>
   <button class="icon-btn" id="themeBtn">☀</button>
  </div>
 </header>
@@ -461,9 +473,27 @@ function loadUserProfile(){
 
 loadUserProfile();
 
-$("todayDate").textContent=new Date().toLocaleDateString("en-IN",{
- weekday:"short",day:"numeric",month:"short",year:"numeric"
-});
+// LIVE DATE AND TIME
+function updateDateTime(){
+ const now = new Date();
+
+ $("todayDate").textContent = now.toLocaleDateString("en-IN",{
+  weekday:"short",
+  day:"numeric",
+  month:"short",
+  year:"numeric"
+ });
+
+ $("todayTime").textContent = now.toLocaleTimeString("en-IN",{
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
+  hour12:true
+ });
+}
+
+updateDateTime();
+setInterval(updateDateTime,1000);
 
 // TASKS
 let tasks=safeRead("auvyqoTasks",[]);
