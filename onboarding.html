@@ -2,12 +2,13 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-    <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#090b16">
-<link rel="apple-touch-icon" href="./icons/auvyqo-icon.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d1020">
+<meta name="description" content="Set up your personal academic space with Auvyqo.">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/auvyqo-icon.png">
+
 <title>Set up your space | Auvyqo</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -207,15 +208,6 @@ main{padding:12px 12px 22px}
 </style>
 </head>
 
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("Auvyqo is ready to install!"))
-      .catch(error => console.error("Service Worker Error:", error));
-  });
-}
-</script>
 <body>
 <div class="page">
 
@@ -224,7 +216,7 @@ if ("serviceWorker" in navigator) {
 <div class="brand-icon">A.</div>
 <div class="brand-name">Auvy<span>qo</span></div>
 </a>
-<button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀</button>
+<button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle theme">☀</button>
 </header>
 
 <main>
@@ -320,8 +312,8 @@ Continue to your academic space.
 <div><span>Board</span><strong id="summaryBoard"></strong></div>
 </div>
 
-<button class="submit-btn" id="continueBtn">Continue to dashboard →</button>
-<button class="secondary-btn" id="editBtn">Edit my profile</button>
+<button class="submit-btn" id="continueBtn" type="button">Continue to dashboard →</button>
+<button class="secondary-btn" id="editBtn" type="button">Edit my profile</button>
 </div>
 
 </section>
@@ -332,36 +324,55 @@ Continue to your academic space.
 </div>
 
 <script>
-const PROFILE_KEY = 'auvyqoProfile';
-const THEME_KEY = 'auvyqoTheme';
+"use strict";
 
-const themeButton = document.getElementById('themeToggle');
-const form = document.getElementById('profileForm');
-const formView = document.getElementById('formView');
-const welcomeView = document.getElementById('welcomeView');
+const PROFILE_KEY = "auvyqoProfile";
+const THEME_KEY = "auvyqoTheme";
+
+const themeButton = document.getElementById("themeToggle");
+const form = document.getElementById("profileForm");
+const formView = document.getElementById("formView");
+const welcomeView = document.getElementById("welcomeView");
 
 function updateTheme(){
-  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  themeButton.textContent = dark ? '☀' : '☾';
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+
+  themeButton.textContent = dark ? "☀" : "☾";
+
   document.querySelector('meta[name="theme-color"]').setAttribute(
-    'content', dark ? '#0b0e1c' : '#f5f6fc'
+    "content",
+    dark ? "#0b0e1c" : "#f5f6fc"
   );
 }
 
 function loadTheme(){
-  const savedTheme = localStorage.getItem(THEME_KEY);
-  document.documentElement.setAttribute(
-    'data-theme',
-    savedTheme === 'light' ? 'light' : 'dark'
-  );
+  try{
+    const savedTheme = localStorage.getItem(THEME_KEY);
+
+    document.documentElement.setAttribute(
+      "data-theme",
+      savedTheme === "light" ? "light" : "dark"
+    );
+  }catch(error){
+    console.error("Theme loading error:", error);
+    document.documentElement.setAttribute("data-theme","dark");
+  }
+
   updateTheme();
 }
 
-themeButton.addEventListener('click',()=>{
-  const current = document.documentElement.getAttribute('data-theme');
-  const next = current === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme',next);
-  localStorage.setItem(THEME_KEY,next);
+themeButton.addEventListener("click",()=>{
+  const current = document.documentElement.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : "dark";
+
+  document.documentElement.setAttribute("data-theme",next);
+
+  try{
+    localStorage.setItem(THEME_KEY,next);
+  }catch(error){
+    console.error("Theme saving error:",error);
+  }
+
   updateTheme();
 });
 
@@ -370,64 +381,74 @@ function getProfile(){
     const saved = localStorage.getItem(PROFILE_KEY);
     return saved ? JSON.parse(saved) : null;
   }catch(error){
-    console.error('Profile loading error:',error);
+    console.error("Profile loading error:",error);
     return null;
   }
 }
 
-function showWelcome(profile){
-  formView.style.display = 'none';
-  welcomeView.style.display = 'block';
+function isValidProfile(profile){
+  return Boolean(
+    profile &&
+    typeof profile === "object" &&
+    typeof profile.firstName === "string" &&
+    profile.firstName.trim() &&
+    typeof profile.lastName === "string" &&
+    profile.lastName.trim() &&
+    ["6","7","8","9","10","11","12"].includes(String(profile.studentClass)) &&
+    typeof profile.board === "string" &&
+    profile.board.trim()
+  );
+}
 
-  document.getElementById('welcomeTitle').textContent =
+function showWelcome(profile){
+  formView.style.display = "none";
+  welcomeView.style.display = "block";
+
+  document.getElementById("welcomeTitle").textContent =
     `Welcome back, ${profile.firstName}!`;
 
-  document.getElementById('summaryName').textContent =
+  document.getElementById("summaryName").textContent =
     `${profile.firstName} ${profile.lastName}`;
 
-  document.getElementById('summaryClass').textContent =
+  document.getElementById("summaryClass").textContent =
     `Class ${profile.studentClass}`;
 
-  document.getElementById('summaryBoard').textContent =
+  document.getElementById("summaryBoard").textContent =
     profile.board;
 }
 
 function showForm(profile){
-  welcomeView.style.display = 'none';
-  formView.style.display = 'block';
+  welcomeView.style.display = "none";
+  formView.style.display = "block";
 
   if(profile){
-    document.getElementById('firstName').value = profile.firstName || '';
-    document.getElementById('lastName').value = profile.lastName || '';
-    document.getElementById('studentClass').value = profile.studentClass || '';
-    document.getElementById('board').value = profile.board || '';
+    document.getElementById("firstName").value = profile.firstName || "";
+    document.getElementById("lastName").value = profile.lastName || "";
+    document.getElementById("studentClass").value = profile.studentClass || "";
+    document.getElementById("board").value = profile.board || "";
   }
 }
 
 function loadProfile(){
   const profile = getProfile();
 
-  if(
-    profile &&
-    profile.firstName &&
-    profile.lastName &&
-    profile.studentClass &&
-    profile.board
-  ){
+  if(isValidProfile(profile)){
     showWelcome(profile);
+  }else{
+    showForm(profile);
   }
 }
 
-form.addEventListener('submit',(event)=>{
+form.addEventListener("submit",(event)=>{
   event.preventDefault();
 
-  const firstName = document.getElementById('firstName').value.trim();
-  const lastName = document.getElementById('lastName').value.trim();
-  const studentClass = document.getElementById('studentClass').value;
-  const board = document.getElementById('board').value;
+  const firstName = document.getElementById("firstName").value.trim();
+  const lastName = document.getElementById("lastName").value.trim();
+  const studentClass = document.getElementById("studentClass").value;
+  const board = document.getElementById("board").value;
 
   if(!firstName || !lastName || !studentClass || !board){
-    alert('Please complete all the required fields.');
+    alert("Please complete all the required fields.");
     return;
   }
 
@@ -444,21 +465,41 @@ form.addEventListener('submit',(event)=>{
     updatedAt: new Date().toISOString()
   };
 
+  if(!isValidProfile(profile)){
+    alert("Please enter valid profile details.");
+    return;
+  }
+
   try{
     localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));
     showWelcome(profile);
   }catch(error){
-    alert('Your profile could not be saved. Please check your browser storage settings.');
+    console.error("Profile saving error:",error);
+    alert("Your profile could not be saved. Please check your browser storage settings.");
   }
 });
 
-document.getElementById('editBtn').addEventListener('click',()=>{
+document.getElementById("editBtn").addEventListener("click",()=>{
   showForm(getProfile());
 });
 
-document.getElementById('continueBtn').addEventListener('click',()=>{
-  window.location.href = 'dashboard.html';
+document.getElementById("continueBtn").addEventListener("click",()=>{
+  window.location.href = "./dashboard.html";
 });
+
+/* SERVICE WORKER REGISTRATION */
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(()=>{
+        console.log("Auvyqo service worker registered successfully.");
+      })
+      .catch(error=>{
+        console.error("Service Worker Error:",error);
+      });
+  });
+}
 
 loadTheme();
 loadProfile();

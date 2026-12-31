@@ -91,7 +91,7 @@ self.addEventListener("fetch", event => {
 
         if (request.mode === "navigate") {
           return (
-            await caches.match("./index.html")
+            await caches.match("./dashboard.html")
           ) || new Response("You are offline.", {
             status: 503,
             headers: { "Content-Type": "text/plain" }

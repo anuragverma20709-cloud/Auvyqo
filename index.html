@@ -1,18 +1,51 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+<script>
+/* AUVYQO SMART APP STARTUP */
+
+(function () {
+  "use strict";
+
+  const isInstalled =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.matchMedia("(display-mode: fullscreen)").matches ||
+    window.matchMedia("(display-mode: window-controls-overlay)").matches ||
+    window.navigator.standalone === true;
+
+  if (!isInstalled) return;
+
+  let profile = null;
+
+  try {
+    profile = JSON.parse(
+      localStorage.getItem("auvyqoProfile") || "null"
+    );
+  } catch (error) {
+    console.error("Auvyqo profile error:", error);
+  }
+
+  if (
+    profile &&
+    typeof profile === "object" &&
+    typeof profile.firstName === "string" &&
+    profile.firstName.trim() !== ""
+  ) {
+    window.location.replace("./dashboard.html");
+  } else {
+    window.location.replace("./onboarding.html");
+  }
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<meta name="description" content="Auvyqo — Your Personal Academic Universe. Organise your studies, plan smarter and make meaningful academic progress.">
 
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#090b16">
-<link rel="apple-touch-icon" href="./icons/auvyqo-icon.png">
+<link rel="apple-touch-icon" href="./auvyqo-icon.png">
 
-<meta name="description" content="Auvyqo — Your Personal Academic Universe. Organise your studies, plan smarter and make meaningful academic progress.">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Auvyqo — Your Personal Academic Universe. Organise your studies, plan smarter and make meaningful academic progress.">
 <title>Auvyqo — Your Personal Academic Universe</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -639,7 +672,7 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
    <div class="hero-buttons">
     <a href="#" id="installAuvyqoBtn" class="btn btn-primary">
      Download Auvyqo <span>↗</span>
-</a>
+    </a>
     <a href="onboarding.html" class="btn btn-ghost">
      Explore Auvyqo ↓
     </a>
@@ -1080,9 +1113,9 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
   </div>
  </div>
 </footer>
-
 <script>
 /* DEFAULT DARK MODE */
+
 const themeButton = document.getElementById('themeToggle');
 
 function updateThemeButton(){
@@ -1105,10 +1138,12 @@ themeButton.addEventListener('click',()=>{
 
  if(isDark){
   document.documentElement.removeAttribute('data-theme');
+
   document.querySelector('meta[name="theme-color"]')
    .setAttribute('content','#f7f8ff');
  }else{
   document.documentElement.setAttribute('data-theme','dark');
+
   document.querySelector('meta[name="theme-color"]')
    .setAttribute('content','#0d1020');
  }
@@ -1116,7 +1151,9 @@ themeButton.addEventListener('click',()=>{
  updateThemeButton();
 });
 
+
 /* MOBILE MENU */
+
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
@@ -1135,7 +1172,9 @@ navLinks.querySelectorAll('a').forEach(link=>{
  });
 });
 
+
 /* INTERACTIVE CLASS SELECTOR */
+
 const classInfo = {
  '6':{
   title:'Your Class 6 workspace.',
@@ -1190,7 +1229,9 @@ document.querySelectorAll('.class-option').forEach(button=>{
  });
 });
 
+
 /* SCROLL REVEAL */
+
 const revealObserver = new IntersectionObserver(entries=>{
  entries.forEach(entry=>{
   if(entry.isIntersecting){
@@ -1204,66 +1245,80 @@ document.querySelectorAll('.reveal').forEach(element=>{
  revealObserver.observe(element);
 });
 
+
 /* AUVYQO PWA INSTALLATION */
 
 let deferredInstallPrompt = null;
 
 const installButton = document.getElementById("installAuvyqoBtn");
 
-// Register service worker
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("Auvyqo service worker registered"))
-      .catch(error => console.error("Service Worker Error:", error));
-  });
+// Check installed mode.
+function isAuvyqoInstalled(){
+ return (
+  window.matchMedia("(display-mode: standalone)").matches ||
+  window.matchMedia("(display-mode: fullscreen)").matches ||
+  window.matchMedia("(display-mode: window-controls-overlay)").matches ||
+  window.navigator.standalone === true
+ );
 }
 
-// Detect when browser makes installation available
-window.addEventListener("beforeinstallprompt", event => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
-  console.log("Auvyqo installation is available");
+// Register service worker.
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js")
+   .then(()=>{
+    console.log("Auvyqo service worker registered");
+   })
+   .catch(error=>{
+    console.error("Service Worker Error:",error);
+   });
+ });
+}
+
+// Detect installation availability.
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ deferredInstallPrompt = event;
+
+ console.log("Auvyqo installation is available");
 });
 
-// Handle Download button
-installButton.addEventListener("click", async event => {
-  event.preventDefault();
+// Handle install button.
+installButton.addEventListener("click",async event=>{
+ event.preventDefault();
 
-  const isInstalled =
-    window.matchMedia("(display-mode: standalone)").matches ||
-    window.navigator.standalone === true;
+ if(isAuvyqoInstalled()){
+  alert("Auvyqo is already installed on your device!");
+  return;
+ }
 
-  if (isInstalled) {
-    alert("Auvyqo is already installed on your device!");
-    return;
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+
+  const choice = await deferredInstallPrompt.userChoice;
+
+  deferredInstallPrompt = null;
+
+  if(choice.outcome === "accepted"){
+   // Let the installed app's startup logic decide
+   // whether onboarding or dashboard should open.
+   console.log("Auvyqo installation accepted.");
   }
 
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
+  return;
+ }
 
-    const choice = await deferredInstallPrompt.userChoice;
-
-    deferredInstallPrompt = null;
-
-    if (choice.outcome === "accepted") {
-      window.location.href = "onboarding.html";
-    }
-
-    return;
-  }
-
-  alert(
-    "To install Auvyqo:\n\n" +
-    "Desktop: Open the Chrome menu and select Install Auvyqo.\n\n" +
-    "Android: Open Chrome menu and select Install app or Add to Home screen.\n\n" +
-    "iPhone/iPad: Open Safari, tap Share, then Add to Home Screen."
-  );
+ alert(
+  "To install Auvyqo:\n\n" +
+  "Desktop: Open the Chrome menu and select Install Auvyqo.\n\n" +
+  "Android: Open Chrome menu and select Install app or Add to Home screen.\n\n" +
+  "iPhone/iPad: Open Safari, tap Share, then Add to Home Screen."
+ );
 });
 
-// Detect successful installation
-window.addEventListener("appinstalled", () => {
-  console.log("Auvyqo successfully installed!");
+// Detect successful installation.
+window.addEventListener("appinstalled",()=>{
+ console.log("Auvyqo successfully installed!");
 });
 
 </script>
