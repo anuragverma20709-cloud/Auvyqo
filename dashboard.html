@@ -246,6 +246,85 @@ footer{text-align:center;padding:30px 0 5px;color:var(--muted);font-size:10px;li
 .task-form-bottom{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* PROFILE MENU */
+.profile-menu{
+  position:relative;
+  border-top:1px solid var(--line);
+}
+
+.profile-menu .profile-mini{
+  width:100%;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  cursor:pointer;
+  text-align:left;
+}
+
+.profile-mini:hover{
+  background:var(--panel2);
+  border-radius:10px;
+}
+
+.profile-details{
+  flex:1;
+  min-width:0;
+}
+
+.profile-arrow{
+  color:var(--muted);
+  font-size:16px;
+  transition:.2s;
+}
+
+.profile-menu.open .profile-arrow{
+  transform:rotate(180deg);
+}
+
+.profile-dropdown{
+  display:none;
+  position:absolute;
+  bottom:calc(100% + 8px);
+  left:0;
+  right:0;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:9px;
+  box-shadow:var(--shadow);
+  z-index:30;
+}
+
+.profile-menu.open .profile-dropdown{
+  display:block;
+}
+
+.dropdown-heading{
+  font-size:9px;
+  letter-spacing:1.3px;
+  font-weight:800;
+  color:var(--muted);
+  padding:8px;
+}
+
+.logout-option{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:11px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#ff8294;
+  font-size:12px;
+  font-weight:700;
+  text-align:left;
+}
+
+.logout-option:hover{
+  background:rgba(255,100,120,.10);
+}
 </style>
 </head>
 <script>
@@ -256,6 +335,47 @@ if ("serviceWorker" in navigator) {
       .catch(error => console.error("Service Worker Error:", error));
   });
 }
+// PROFILE DROPDOWN
+const profileMenu = $("profileMenu");
+const profileMenuBtn = $("profileMenuBtn");
+
+profileMenuBtn.addEventListener("click", () => {
+  profileMenu.classList.toggle("open");
+});
+
+// Close menu when clicking outside
+document.addEventListener("click", event => {
+  if (!profileMenu.contains(event.target)) {
+    profileMenu.classList.remove("open");
+  }
+});
+
+// LOGOUT
+$("logoutBtn").addEventListener("click", () => {
+
+  const confirmed = confirm(
+    "Are you sure you want to logout?\n\nYour saved profile, tasks, notes, exams and other Auvyqo data will be permanently deleted from this device."
+  );
+
+  if (!confirmed) return;
+
+  // Remove all Auvyqo-related local storage
+  Object.keys(localStorage).forEach(key => {
+    if (key.toLowerCase().startsWith("auvyqo")) {
+      localStorage.removeItem(key);
+    }
+  });
+
+  // Remove Auvyqo session data
+  Object.keys(sessionStorage).forEach(key => {
+    if (key.toLowerCase().startsWith("auvyqo")) {
+      sessionStorage.removeItem(key);
+    }
+  });
+
+  // Return to onboarding
+  window.location.replace("./onboarding.html");
+});
 </script>
 
 <body>
@@ -270,11 +390,27 @@ if ("serviceWorker" in navigator) {
  <div class="nav-label">YOUR ACCOUNT</div>
  <a class="nav-link" href="onboarding.html" id="profileLink"><span class="nav-icon">◎</span>My Profile</a>
  <a class="nav-link" href="index.html"><span class="nav-icon">↗</span>Visit Auvyqo</a>
- <div class="sidebar-bottom">
-  <div class="profile-mini">
-   <div class="avatar" id="miniAvatar">A</div>
-   <div><strong id="miniName">Student</strong><small id="miniClass">Your class</small></div>
+ <div class="profile-menu" id="profileMenu">
+
+  <button type="button" class="profile-mini" id="profileMenuBtn">
+    <div class="avatar" id="miniAvatar">A</div>
+    <div class="profile-details">
+      <strong id="miniName">Student</strong>
+      <small id="miniClass">Your class</small>
+    </div>
+    <span class="profile-arrow">⌄</span>
+  </button>
+
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-heading">ACCOUNT</div>
+
+    <button type="button" id="logoutBtn" class="logout-option">
+      <span>↪</span>
+      Logout
+    </button>
   </div>
+
+</div>
  </div>
 </aside>
 
