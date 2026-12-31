@@ -13,7 +13,7 @@ const APP_FILES = [
   "./exam-manager.html",
   "./auvy-assistant.html",
   "./manifest.json",
-  "./icons/auvyqo-icon.png"
+  "./icon/auvyqo-icon.png"
 ];
 
 // Install: Cache available app files
