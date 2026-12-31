@@ -7,7 +7,7 @@
 
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#090b16">
-<link rel="apple-touch-icon" href="./icons/auvyqo-icon.png">
+<link rel="apple-touch-icon" href="./auvyqo-icon.png">
 
 <meta name="description" content="Auvyqo — Your Personal Academic Universe. Organise your studies, plan smarter and make meaningful academic progress.">
 <meta charset="UTF-8">
@@ -576,6 +576,48 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
  .reveal{opacity:1;transform:none}
 }
 </style>
+
+<script>
+/* AUVYQO SMART APP STARTUP */
+
+(function () {
+
+  // Detect whether Auvyqo is running as an installed app
+  const isInstalled =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+  // Keep normal website visitors on the homepage
+  if (!isInstalled) return;
+
+  // Check whether the user has already created a profile
+  let profile = null;
+
+  try {
+    profile = JSON.parse(
+      localStorage.getItem("auvyqoProfile") || "null"
+    );
+  } catch (error) {
+    profile = null;
+  }
+
+  // Existing profile: directly open dashboard
+  if (
+    profile &&
+    typeof profile === "object" &&
+    profile.firstName
+  ) {
+    window.location.replace("./dashboard.html");
+  }
+
+  // No profile: open onboarding
+  else {
+    window.location.replace("./onboarding.html");
+  }
+
+})();
+</script>
+
 </head>
 
 <body>
