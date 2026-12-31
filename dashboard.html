@@ -1,14 +1,15 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#090b16">
-<link rel="apple-touch-icon" href="./icons/auvyqo-icon.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090b16">
+<meta name="description" content="Your personal academic dashboard on Auvyqo.">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/auvyqo-icon.png">
 <title>Dashboard | Auvyqo</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -137,91 +138,57 @@ a{color:inherit;text-decoration:none}
 .reminder{margin-top:30px;padding:21px 24px;border-radius:15px;background:linear-gradient(110deg,rgba(146,116,255,.13),rgba(82,217,233,.06));border:1px solid rgba(146,116,255,.15)}
 .reminder strong{font:700 14px 'Plus Jakarta Sans'}
 .reminder p{font-size:11px;color:var(--muted);line-height:1.7;margin-top:7px}
+
 /* EDUFIX RESOURCE SECTION */
 .edufix-card{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:22px;
- padding:25px 27px;
- border-radius:18px;
- border:1px solid rgba(146,116,255,.25);
- background:
- radial-gradient(circle at 85% 20%,rgba(82,217,233,.12),transparent 30%),
- linear-gradient(120deg,var(--panel),var(--panel2));
- text-decoration:none;
- transition:.25s;
- overflow:hidden;
+display:flex;align-items:center;justify-content:space-between;gap:22px;
+padding:25px 27px;border-radius:18px;
+border:1px solid rgba(146,116,255,.25);
+background:radial-gradient(circle at 85% 20%,rgba(82,217,233,.12),transparent 30%),linear-gradient(120deg,var(--panel),var(--panel2));
+text-decoration:none;transition:.25s;overflow:hidden;
 }
-
-.edufix-card:hover{
- transform:translateY(-3px);
- border-color:var(--purple);
- box-shadow:var(--shadow);
-}
-
+.edufix-card:hover{transform:translateY(-3px);border-color:var(--purple);box-shadow:var(--shadow)}
 .edufix-content{min-width:0}
+.edufix-tag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:1.5px;color:var(--purple);margin-bottom:10px}
+.edufix-card h2{font:800 22px 'Plus Jakarta Sans';letter-spacing:-.7px;margin-bottom:8px}
+.edufix-card p{color:var(--muted);font-size:11px;line-height:1.7;max-width:520px}
+.edufix-resources{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.edufix-resources span{padding:7px 10px;border-radius:8px;background:rgba(146,116,255,.10);color:var(--purple);font-size:9px;font-weight:700}
+.edufix-action{flex-shrink:0;padding:13px 19px;border-radius:11px;background:linear-gradient(120deg,#9274ff,#6b83ff);color:white;font-size:11px;font-weight:800}
 
-.edufix-tag{
- display:inline-block;
- font-size:9px;
- font-weight:800;
- letter-spacing:1.5px;
- color:var(--purple);
- margin-bottom:10px;
-}
-
-.edufix-card h2{
- font:800 22px 'Plus Jakarta Sans';
- letter-spacing:-.7px;
- margin-bottom:8px;
-}
-
-.edufix-card p{
- color:var(--muted);
- font-size:11px;
- line-height:1.7;
- max-width:520px;
-}
-
-.edufix-resources{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- margin-top:15px;
-}
-
-.edufix-resources span{
- padding:7px 10px;
- border-radius:8px;
- background:rgba(146,116,255,.10);
- color:var(--purple);
- font-size:9px;
- font-weight:700;
-}
-
-.edufix-action{
- flex-shrink:0;
- padding:13px 19px;
- border-radius:11px;
- background:linear-gradient(120deg,#9274ff,#6b83ff);
- color:white;
- font-size:11px;
- font-weight:800;
-}
-
-@media(max-width:600px){
- .edufix-card{
-  flex-direction:column;
-  align-items:flex-start;
-  padding:21px;
- }
- .edufix-action{width:100%;text-align:center}
-}
 footer{text-align:center;padding:30px 0 5px;color:var(--muted);font-size:10px;line-height:1.8}
 .toast{position:fixed;bottom:22px;right:22px;background:var(--panel2);border:1px solid var(--line);padding:12px 17px;border-radius:11px;font-size:11px;box-shadow:var(--shadow);z-index:50;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:1100px){.modules{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* PROFILE MENU */
+.profile-menu{position:relative}
+.profile-menu .profile-mini{
+width:100%;border:0;background:transparent;color:var(--text);
+cursor:pointer;text-align:left;
+}
+.profile-mini:hover{background:var(--panel2);border-radius:10px}
+.profile-details{flex:1;min-width:0}
+.profile-arrow{color:var(--muted);font-size:16px;transition:.2s}
+.profile-menu.open .profile-arrow{transform:rotate(180deg)}
+.profile-dropdown{
+display:none;position:absolute;bottom:calc(100% + 8px);
+left:0;right:0;background:var(--panel2);
+border:1px solid var(--line);border-radius:12px;padding:9px;
+box-shadow:var(--shadow);z-index:30;
+}
+.profile-menu.open .profile-dropdown{display:block}
+.dropdown-heading{font-size:9px;letter-spacing:1.3px;font-weight:800;color:var(--muted);padding:8px}
+.logout-option{
+width:100%;display:flex;align-items:center;gap:11px;padding:11px;
+border:0;border-radius:9px;background:transparent;color:#ff8294;
+font-size:12px;font-weight:700;text-align:left;
+}
+.logout-option:hover{background:rgba(255,100,120,.10)}
+
+@media(max-width:1100px){
+.modules{grid-template-columns:repeat(2,1fr)}
+.stats{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:760px){
 .sidebar{transform:translateX(-100%);box-shadow:var(--shadow)}
 .sidebar.open{transform:translateX(0)}
@@ -231,6 +198,10 @@ footer{text-align:center;padding:30px 0 5px;color:var(--muted);font-size:10px;li
 .hero-art{width:125px;transform:scale(.85)}
 .planner-grid{grid-template-columns:1fr}
 .topbar{margin-bottom:19px}
+}
+@media(max-width:600px){
+.edufix-card{flex-direction:column;align-items:flex-start;padding:21px}
+.edufix-action{width:100%;text-align:center}
 }
 @media(max-width:480px){
 .hero-art{display:none}
@@ -245,318 +216,186 @@ footer{text-align:center;padding:30px 0 5px;color:var(--muted);font-size:10px;li
 .panel{padding:15px}
 .task-form-bottom{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* PROFILE MENU */
-.profile-menu{
-  position:relative;
-  border-top:1px solid var(--line);
-}
-
-.profile-menu .profile-mini{
-  width:100%;
-  border:0;
-  background:transparent;
-  color:var(--text);
-  cursor:pointer;
-  text-align:left;
-}
-
-.profile-mini:hover{
-  background:var(--panel2);
-  border-radius:10px;
-}
-
-.profile-details{
-  flex:1;
-  min-width:0;
-}
-
-.profile-arrow{
-  color:var(--muted);
-  font-size:16px;
-  transition:.2s;
-}
-
-.profile-menu.open .profile-arrow{
-  transform:rotate(180deg);
-}
-
-.profile-dropdown{
-  display:none;
-  position:absolute;
-  bottom:calc(100% + 8px);
-  left:0;
-  right:0;
-  background:var(--panel2);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:9px;
-  box-shadow:var(--shadow);
-  z-index:30;
-}
-
-.profile-menu.open .profile-dropdown{
-  display:block;
-}
-
-.dropdown-heading{
-  font-size:9px;
-  letter-spacing:1.3px;
-  font-weight:800;
-  color:var(--muted);
-  padding:8px;
-}
-
-.logout-option{
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:11px;
-  border:0;
-  border-radius:9px;
-  background:transparent;
-  color:#ff8294;
-  font-size:12px;
-  font-weight:700;
-  text-align:left;
-}
-
-.logout-option:hover{
-  background:rgba(255,100,120,.10);
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
 }
 </style>
-</head>
+
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("Auvyqo is ready to install!"))
-      .catch(error => console.error("Service Worker Error:", error));
-  });
+/* SERVICE WORKER */
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./service-worker.js")
+.then(()=>console.log("Auvyqo is ready to install!"))
+.catch(error=>console.error("Service Worker Error:",error));
+});
 }
-// PROFILE DROPDOWN
-const profileMenu = $("profileMenu");
-const profileMenuBtn = $("profileMenuBtn");
-
-profileMenuBtn.addEventListener("click", () => {
-  profileMenu.classList.toggle("open");
-});
-
-// Close menu when clicking outside
-document.addEventListener("click", event => {
-  if (!profileMenu.contains(event.target)) {
-    profileMenu.classList.remove("open");
-  }
-});
-
-// LOGOUT
-$("logoutBtn").addEventListener("click", () => {
-
-  const confirmed = confirm(
-    "Are you sure you want to logout?\n\nYour saved profile, tasks, notes, exams and other Auvyqo data will be permanently deleted from this device."
-  );
-
-  if (!confirmed) return;
-
-  // Remove all Auvyqo-related local storage
-  Object.keys(localStorage).forEach(key => {
-    if (key.toLowerCase().startsWith("auvyqo")) {
-      localStorage.removeItem(key);
-    }
-  });
-
-  // Remove Auvyqo session data
-  Object.keys(sessionStorage).forEach(key => {
-    if (key.toLowerCase().startsWith("auvyqo")) {
-      sessionStorage.removeItem(key);
-    }
-  });
-
-  // Return to onboarding
-  window.location.replace("./onboarding.html");
-});
 </script>
+</head>
 
 <body>
+
 <aside class="sidebar" id="sidebar">
- <div class="brand">Auvy<span>qo.</span></div>
- <div class="nav-label">YOUR WORKSPACE</div>
- <a class="nav-link active" href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
- <a class="nav-link" href="smart-planner.html"><span class="nav-icon">◷</span>Smart Planner</a>
- <a class="nav-link" href="academic-tracker.html"><span class="nav-icon">▦</span>Academic Tracker</a>
- <a class="nav-link" href="exam-manager.html"><span class="nav-icon">▣</span>Exam Manager</a>
- <a class="nav-link" href="auvy-assistant.html"><span class="nav-icon">✧</span>Auvy AI</a>
- <div class="nav-label">YOUR ACCOUNT</div>
- <a class="nav-link" href="onboarding.html" id="profileLink"><span class="nav-icon">◎</span>My Profile</a>
- <a class="nav-link" href="index.html"><span class="nav-icon">↗</span>Visit Auvyqo</a>
- <div class="profile-menu" id="profileMenu">
+<div class="brand">Auvy<span>qo.</span></div>
 
-  <button type="button" class="profile-mini" id="profileMenuBtn">
-    <div class="avatar" id="miniAvatar">A</div>
-    <div class="profile-details">
-      <strong id="miniName">Student</strong>
-      <small id="miniClass">Your class</small>
-    </div>
-    <span class="profile-arrow">⌄</span>
-  </button>
+<div class="nav-label">YOUR WORKSPACE</div>
+<a class="nav-link active" href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+<a class="nav-link" href="smart-planner.html"><span class="nav-icon">◷</span>Smart Planner</a>
+<a class="nav-link" href="academic-tracker.html"><span class="nav-icon">▦</span>Academic Tracker</a>
+<a class="nav-link" href="exam-manager.html"><span class="nav-icon">▣</span>Exam Manager</a>
+<a class="nav-link" href="auvy-assistant.html"><span class="nav-icon">✧</span>Auvy AI</a>
 
-  <div class="profile-dropdown" id="profileDropdown">
-    <div class="dropdown-heading">ACCOUNT</div>
+<div class="nav-label">YOUR ACCOUNT</div>
+<a class="nav-link" href="onboarding.html" id="profileLink"><span class="nav-icon">◎</span>My Profile</a>
+<a class="nav-link" href="index.html"><span class="nav-icon">↗</span>Visit Auvyqo</a>
 
-    <button type="button" id="logoutBtn" class="logout-option">
-      <span>↪</span>
-      Logout
-    </button>
-  </div>
-
+<div class="sidebar-bottom">
+<div class="profile-menu" id="profileMenu">
+<button type="button" class="profile-mini" id="profileMenuBtn" aria-expanded="false" aria-controls="profileDropdown">
+<div class="avatar" id="miniAvatar">A</div>
+<div class="profile-details">
+<strong id="miniName">Student</strong>
+<small id="miniClass">Your class</small>
 </div>
- </div>
+<span class="profile-arrow">⌄</span>
+</button>
+
+<div class="profile-dropdown" id="profileDropdown">
+<div class="dropdown-heading">ACCOUNT</div>
+<button type="button" id="logoutBtn" class="logout-option">
+<span>↪</span>Logout
+</button>
+</div>
+</div>
+</div>
 </aside>
 
 <main class="main">
 <header class="topbar">
- <div style="display:flex;align-items:center;gap:12px">
-  <button class="icon-btn menu-btn" id="menuBtn">☰</button>
-  <div class="breadcrumb">Workspace / <b>Dashboard</b></div>
- </div>
- <div class="top-actions">
-  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end">
-  <span class="breadcrumb" id="todayDate"></span>
-  <span class="breadcrumb" id="todayTime" style="color:var(--cyan);font-weight:700;min-width:75px;text-align:right"></span>
+<div style="display:flex;align-items:center;gap:12px">
+<button class="icon-btn menu-btn" id="menuBtn">☰</button>
+<div class="breadcrumb">Workspace / <b>Dashboard</b></div>
 </div>
-  <button class="icon-btn" id="themeBtn">☀</button>
- </div>
+<div class="top-actions">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end">
+<span class="breadcrumb" id="todayDate"></span>
+<span class="breadcrumb" id="todayTime" style="color:var(--cyan);font-weight:700;min-width:75px;text-align:right"></span>
+</div>
+<button class="icon-btn" id="themeBtn">☀</button>
+</div>
 </header>
 
 <section class="hero">
- <div class="hero-copy">
-  <div class="eyebrow">YOUR PERSONAL ACADEMIC UNIVERSE</div>
-  <h1 id="greeting">Hello, Student.</h1>
-  <h2>Your next chapter starts here.</h2>
-  <p>A space to organise your learning, build consistency and move towards your goals.</p>
-  <div class="hero-buttons">
-   <a class="btn btn-primary" href="#planner">Open my planner ↗</a>
-   <a class="btn btn-secondary" href="#modules">Explore modules</a>
-  </div>
- </div>
- <div class="hero-art">
-  <div class="orbit one"></div><div class="orbit two"></div>
-  <div class="hero-logo">A.</div>
- </div>
+<div class="hero-copy">
+<div class="eyebrow">YOUR PERSONAL ACADEMIC UNIVERSE</div>
+<h1 id="greeting">Hello, Student.</h1>
+<h2>Your next chapter starts here.</h2>
+<p>A space to organise your learning, build consistency and move towards your goals.</p>
+<div class="hero-buttons">
+<a class="btn btn-primary" href="#planner">Open my planner ↗</a>
+<a class="btn btn-secondary" href="#modules">Explore modules</a>
+</div>
+</div>
+<div class="hero-art">
+<div class="orbit one"></div><div class="orbit two"></div>
+<div class="hero-logo">A.</div>
+</div>
 </section>
 
 <section class="section">
- <div class="section-head"><div><div class="section-kicker">YOUR OVERVIEW</div><h2>Academic snapshot</h2><p>A quick look at your current workspace.</p></div></div>
- <div class="stats">
-  <div class="stat"><div class="stat-top"><span class="stat-label">TOTAL TASKS</span><span class="stat-icon">☷</span></div><div class="stat-value" id="totalTasks">0</div><div class="stat-note">Tasks in your planner</div></div>
-  <div class="stat"><div class="stat-top"><span class="stat-label">COMPLETED</span><span class="stat-icon">✓</span></div><div class="stat-value" id="completedTasks">0</div><div class="stat-note">Tasks you have finished</div></div>
-  <div class="stat"><div class="stat-top"><span class="stat-label">TO DO</span><span class="stat-icon">◷</span></div><div class="stat-value" id="pendingTasks">0</div><div class="stat-note">Tasks still remaining</div></div>
-  <div class="stat"><div class="stat-top"><span class="stat-label">COMPLETION</span><span class="stat-icon">↗</span></div><div class="stat-value" id="completionRate">0%</div><div class="stat-note">Your task completion rate</div></div>
- </div>
+<div class="section-head">
+<div><div class="section-kicker">YOUR OVERVIEW</div><h2>Academic snapshot</h2><p>A quick look at your current workspace.</p></div>
+</div>
+<div class="stats">
+<div class="stat"><div class="stat-top"><span class="stat-label">TOTAL TASKS</span><span class="stat-icon">☷</span></div><div class="stat-value" id="totalTasks">0</div><div class="stat-note">Tasks in your planner</div></div>
+<div class="stat"><div class="stat-top"><span class="stat-label">COMPLETED</span><span class="stat-icon">✓</span></div><div class="stat-value" id="completedTasks">0</div><div class="stat-note">Tasks you have finished</div></div>
+<div class="stat"><div class="stat-top"><span class="stat-label">TO DO</span><span class="stat-icon">◷</span></div><div class="stat-value" id="pendingTasks">0</div><div class="stat-note">Tasks still remaining</div></div>
+<div class="stat"><div class="stat-top"><span class="stat-label">COMPLETION</span><span class="stat-icon">↗</span></div><div class="stat-value" id="completionRate">0%</div><div class="stat-note">Your task completion rate</div></div>
+</div>
 </section>
 
 <section class="section" id="planner">
- <div class="section-head"><div><div class="section-kicker">PLAN YOUR DAY</div><h2>Your productivity space</h2><p>Turn your plans into small, achievable steps.</p></div></div>
- <div class="planner-grid">
-  <div class="panel">
-   <div class="panel-head"><h3>My task planner</h3><small id="taskCount">0 tasks</small></div>
-   <form id="taskForm">
-    <div class="task-form">
-     <input class="field" id="taskInput" type="text" placeholder="What do you need to do?" maxlength="120" required>
-     <select class="field" id="taskPriority">
-      <option value="Medium">Medium</option><option value="High">High</option><option value="Low">Low</option>
-     </select>
-     <button class="add-btn" type="submit" aria-label="Add task">+</button>
-    </div>
-    <div class="task-form-bottom">
-     <input class="field" type="date" id="taskDate" aria-label="Task date (optional)">
-    </div>
-   </form>
-   <div class="filters">
-    <button type="button" class="filter active" data-filter="all">All</button>
-    <button type="button" class="filter" data-filter="pending">Pending</button>
-    <button type="button" class="filter" data-filter="completed">Completed</button>
-    <span style="margin-left:auto;font-size:9px;color:var(--muted)" id="shownCount">0 shown</span>
-   </div>
-   <div class="task-list" id="taskList"><div class="empty">Your plans will appear here.</div></div>
-   <div style="display:flex;justify-content:flex-end;margin-top:12px"><button type="button" class="clear-btn" id="clearCompleted">Clear completed</button></div>
-  </div>
-  <div class="panel">
-   <div class="panel-head"><h3>Progress overview</h3><small>Updates automatically</small></div>
-   <div class="progress-center">
-    <div class="ring" id="progressRing"><div class="ring-inner"><strong id="ringPercent">0%</strong><small>COMPLETED</small></div></div>
-    <p id="progressMessage">A fresh beginning.<br>Add tasks and complete them to see your progress grow.</p>
-   </div>
-   <div class="progress-line"><div class="progress-label"><span>Completed</span><span id="completedLabel">0%</span></div><div class="track"><div class="track-fill" id="completedBar"></div></div></div>
-   <div class="progress-line"><div class="progress-label"><span>Remaining</span><span id="remainingLabel">0%</span></div><div class="track"><div class="track-fill" id="remainingBar" style="background:var(--cyan)"></div></div></div>
-  </div>
- </div>
+<div class="section-head"><div><div class="section-kicker">PLAN YOUR DAY</div><h2>Your productivity space</h2><p>Turn your plans into small, achievable steps.</p></div></div>
+<div class="planner-grid">
+<div class="panel">
+<div class="panel-head"><h3>My task planner</h3><small id="taskCount">0 tasks</small></div>
+<form id="taskForm">
+<div class="task-form">
+<input class="field" id="taskInput" type="text" placeholder="What do you need to do?" maxlength="120" required>
+<select class="field" id="taskPriority">
+<option value="Medium">Medium</option><option value="High">High</option><option value="Low">Low</option>
+</select>
+<button class="add-btn" type="submit" aria-label="Add task">+</button>
+</div>
+<div class="task-form-bottom">
+<input class="field" type="date" id="taskDate" aria-label="Task date (optional)">
+</div>
+</form>
+<div class="filters">
+<button type="button" class="filter active" data-filter="all">All</button>
+<button type="button" class="filter" data-filter="pending">Pending</button>
+<button type="button" class="filter" data-filter="completed">Completed</button>
+<span style="margin-left:auto;font-size:9px;color:var(--muted)" id="shownCount">0 shown</span>
+</div>
+<div class="task-list" id="taskList"><div class="empty">Your plans will appear here.</div></div>
+<div style="display:flex;justify-content:flex-end;margin-top:12px"><button type="button" class="clear-btn" id="clearCompleted">Clear completed</button></div>
+</div>
+
+<div class="panel">
+<div class="panel-head"><h3>Progress overview</h3><small>Updates automatically</small></div>
+<div class="progress-center">
+<div class="ring" id="progressRing"><div class="ring-inner"><strong id="ringPercent">0%</strong><small>COMPLETED</small></div></div>
+<p id="progressMessage">A fresh beginning.<br>Add tasks and complete them to see your progress grow.</p>
+</div>
+<div class="progress-line"><div class="progress-label"><span>Completed</span><span id="completedLabel">0%</span></div><div class="track"><div class="track-fill" id="completedBar"></div></div></div>
+<div class="progress-line"><div class="progress-label"><span>Remaining</span><span id="remainingLabel">0%</span></div><div class="track"><div class="track-fill" id="remainingBar" style="background:var(--cyan)"></div></div></div>
+</div>
+</div>
 </section>
 
 <section class="section" id="modules">
- <div class="section-head"><div><div class="section-kicker">EXPLORE YOUR UNIVERSE</div><h2>Your academic modules</h2><p>Four focused tools for your academic journey.</p></div></div>
- <div class="modules">
-  <a class="module" href="smart-planner.html"><div class="module-icon">◷</div><h3>Smart Planner</h3><p>Plan your day, organise your week and track your study goals.</p><div class="module-bottom"><span class="available">AVAILABLE</span><span class="module-arrow">↗</span></div></a>
-  <a class="module" href="academic-tracker.html"><div class="module-icon">▦</div><h3>Academic Tracker</h3><p>Track subjects, chapters and your learning progress.</p><div class="module-bottom"><span class="available">AVAILABLE</span><span class="module-arrow">↗</span></div></a>
-  <a class="module" href="exam-manager.html"><div class="module-icon">▣</div><h3>Exam Manager</h3><p>Organise exams, countdowns and preparation progress.</p><div class="module-bottom"><span class="available">AVAILABLE</span><span class="module-arrow">↗</span></div></a>
-  <a class="module" href="auvy-assistant.html"><div class="module-icon">✧</div><h3>Auvy AI</h3><p>Your academic assistant for study guidance and learning support.</p><div class="module-bottom"><span class="available">AI MODULE</span><span class="module-arrow">↗</span></div></a>
- </div>
+<div class="section-head"><div><div class="section-kicker">EXPLORE YOUR UNIVERSE</div><h2>Your academic modules</h2><p>Four focused tools for your academic journey.</p></div></div>
+<div class="modules">
+<a class="module" href="smart-planner.html"><div class="module-icon">◷</div><h3>Smart Planner</h3><p>Plan your day, organise your week and track your study goals.</p><div class="module-bottom"><span class="available">AVAILABLE</span><span class="module-arrow">↗</span></div></a>
+<a class="module" href="academic-tracker.html"><div class="module-icon">▦</div><h3>Academic Tracker</h3><p>Track subjects, chapters and your learning progress.</p><div class="module-bottom"><span class="available">AVAILABLE</span><span class="module-arrow">↗</span></div></a>
+<a class="module" href="exam-manager.html"><div class="module-icon">▣</div><h3>Exam Manager</h3><p>Organise exams, countdowns and preparation progress.</p><div class="module-bottom"><span class="available">AVAILABLE</span><span class="module-arrow">↗</span></div></a>
+<a class="module" href="auvy-assistant.html"><div class="module-icon">✧</div><h3>Auvy AI</h3><p>Your academic assistant for study guidance and learning support.</p><div class="module-bottom"><span class="available">AI MODULE</span><span class="module-arrow">↗</span></div></a>
+</div>
 </section>
+
 <!-- EDUFIX STUDY RESOURCES -->
 <section class="section">
- <div class="section-head">
-  <div>
-   <div class="section-kicker">YOUR LEARNING HUB</div>
-   <h2>Study Resources</h2>
-   <p>Everything you need to support your academic journey.</p>
-  </div>
- </div>
-
- <a class="edufix-card"
-    href="https://anuragverma20709-cloud.github.io/Edufix/"
-    target="_blank"
-    rel="noopener noreferrer">
-
-  <div class="edufix-content">
-   <span class="edufix-tag">AU VYQO × EDUFIX</span>
-
-   <h2>Study smarter with Edufix.</h2>
-
-   <p>
-    Access your study resources, NCERT books, chapter-wise notes,
-    important questions and previous year papers in one place.
-   </p>
-
-   <div class="edufix-resources">
-    <span>NCERT Books</span>
-    <span>Notes</span>
-    <span>Important Questions</span>
-    <span>PYQs</span>
-   </div>
-  </div>
-
-  <div class="edufix-action">
-   Explore Edufix ↗
-  </div>
-
- </a>
+<div class="section-head">
+<div><div class="section-kicker">YOUR LEARNING HUB</div><h2>Study Resources</h2><p>Everything you need to support your academic journey.</p></div>
+</div>
+<a class="edufix-card" href="https://anuragverma20709-cloud.github.io/Edufix/" target="_blank" rel="noopener noreferrer">
+<div class="edufix-content">
+<span class="edufix-tag">AUVYQO × EDUFIX</span>
+<h2>Study smarter with Edufix.</h2>
+<p>Access your study resources, NCERT books, chapter-wise notes, important questions and previous year papers in one place.</p>
+<div class="edufix-resources">
+<span>NCERT Books</span><span>Notes</span><span>Important Questions</span><span>PYQs</span>
+</div>
+</div>
+<div class="edufix-action">Explore Edufix ↗</div>
+</a>
 </section>
 
 <section class="section">
- <div class="section-head"><div><div class="section-kicker">YOUR PERSONAL SPACE</div><h2>Quick notes</h2><p>Keep important thoughts close at hand.</p></div></div>
- <div class="panel notes-panel">
-  <div class="panel-head"><h3>✎ Personal notebook</h3><small>Saved on this device</small></div>
-  <textarea class="field" id="quickNotes" maxlength="5000" placeholder="Write down an idea, reminder or something important..."></textarea>
-  <div class="notes-actions"><small id="noteCount">0 / 5000 characters</small><button class="btn btn-primary" id="saveNotes" type="button">Save notes ✓</button></div>
- </div>
+<div class="section-head"><div><div class="section-kicker">YOUR PERSONAL SPACE</div><h2>Quick notes</h2><p>Keep important thoughts close at hand.</p></div></div>
+<div class="panel notes-panel">
+<div class="panel-head"><h3>✎ Personal notebook</h3><small>Saved on this device</small></div>
+<textarea class="field" id="quickNotes" maxlength="5000" placeholder="Write down an idea, reminder or something important..."></textarea>
+<div class="notes-actions"><small id="noteCount">0 / 5000 characters</small><button class="btn btn-primary" id="saveNotes" type="button">Save notes ✓</button></div>
+</div>
 </section>
 
 <div class="reminder">
- <div class="eyebrow" style="margin-bottom:8px">✦ A SMALL REMINDER</div>
- <strong>Progress is a process, not a race.</strong>
- <p>You don't need to complete everything at once. Focus on what matters today, give yourself room to learn and keep moving forward.</p>
+<div class="eyebrow" style="margin-bottom:8px">✦ A SMALL REMINDER</div>
+<strong>Progress is a process, not a race.</strong>
+<p>You don't need to complete everything at once. Focus on what matters today, give yourself room to learn and keep moving forward.</p>
 </div>
+
 <footer>© 2027 Auvyqo. Your Personal Academic Universe.<br>Think. Organise. Grow. ✦</footer>
 </main>
 
@@ -568,322 +407,374 @@ $("logoutBtn").addEventListener("click", () => {
 const $ = id => document.getElementById(id);
 
 function safeRead(key,fallback){
- try{
-  const value=localStorage.getItem(key);
-  return value===null?fallback:JSON.parse(value);
- }catch(error){return fallback;}
+try{
+const value=localStorage.getItem(key);
+return value===null?fallback:JSON.parse(value);
+}catch(error){return fallback;}
 }
 
 function notify(message){
- const toast=$("toast");
- toast.textContent=message;
- toast.classList.add("show");
- clearTimeout(notify.timer);
- notify.timer=setTimeout(()=>toast.classList.remove("show"),2300);
+const toast=$("toast");
+toast.textContent=message;
+toast.classList.add("show");
+clearTimeout(notify.timer);
+notify.timer=setTimeout(()=>toast.classList.remove("show"),2300);
 }
 
-// USER PROFILE
+/* USER PROFILE */
 function loadUserProfile(){
- const profile=safeRead("auvyqoProfile",null);
+const profile=safeRead("auvyqoProfile",null);
 
- if(!profile || !profile.firstName || !profile.lastName){
-  location.href="onboarding.html";
-  return;
- }
+if(!profile || !profile.firstName || !profile.lastName){
+location.replace("./onboarding.html");
+return;
+}
 
- const first=String(profile.firstName).trim();
- const last=String(profile.lastName).trim();
- const fullName=[first,last].filter(Boolean).join(" ");
+const first=String(profile.firstName).trim();
+const last=String(profile.lastName).trim();
+const fullName=[first,last].filter(Boolean).join(" ");
 
- $("greeting").textContent="Hello, "+first+".";
- $("miniName").textContent=fullName;
- $("miniClass").textContent=profile.studentClass
-  ? "Class "+profile.studentClass+" · "+(profile.board||"")
-  : "Your class";
+$("greeting").textContent="Hello, "+first+".";
+$("miniName").textContent=fullName;
+$("miniClass").textContent=profile.studentClass
+?"Class "+profile.studentClass+" · "+(profile.board||"")
+:"Your class";
 
- $("miniAvatar").textContent=
-  (first.charAt(0)+(last.charAt(0)||"")).toUpperCase();
+$("miniAvatar").textContent=
+(first.charAt(0)+(last.charAt(0)||"")).toUpperCase();
 
- document.title="Dashboard | "+fullName+" | Auvyqo";
+document.title="Dashboard | "+fullName+" | Auvyqo";
 }
 
 loadUserProfile();
 
-// LIVE DATE AND TIME
+/* LIVE DATE AND TIME */
 function updateDateTime(){
- const now = new Date();
+const now=new Date();
 
- $("todayDate").textContent = now.toLocaleDateString("en-IN",{
-  weekday:"short",
-  day:"numeric",
-  month:"short",
-  year:"numeric"
- });
+$("todayDate").textContent=now.toLocaleDateString("en-IN",{
+weekday:"short",day:"numeric",month:"short",year:"numeric"
+});
 
- $("todayTime").textContent = now.toLocaleTimeString("en-IN",{
-  hour:"2-digit",
-  minute:"2-digit",
-  second:"2-digit",
-  hour12:true
- });
+$("todayTime").textContent=now.toLocaleTimeString("en-IN",{
+hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true
+});
 }
 
 updateDateTime();
 setInterval(updateDateTime,1000);
 
-// TASKS
+/* TASKS */
 let tasks=safeRead("auvyqoTasks",[]);
 if(!Array.isArray(tasks))tasks=[];
 let currentFilter="all";
 
 function saveTasks(){
- try{
-  localStorage.setItem("auvyqoTasks",JSON.stringify(tasks));
-  render();
-  return true;
- }catch(error){
-  notify("Unable to save. Device storage may be full.");
-  return false;
- }
+try{
+localStorage.setItem("auvyqoTasks",JSON.stringify(tasks));
+render();
+return true;
+}catch(error){
+notify("Unable to save. Device storage may be full.");
+return false;
+}
 }
 
 function getDeadline(task){
- if(!task.dueDate)return{text:"No deadline set",cls:""};
- const date=new Date(task.dueDate+"T00:00:00");
- if(Number.isNaN(date.getTime()))return{text:"Deadline unavailable",cls:""};
- if(task.done)return{text:"✓ Completed",cls:"done-label"};
+if(!task.dueDate)return{text:"No deadline set",cls:""};
+const date=new Date(task.dueDate+"T00:00:00");
+if(Number.isNaN(date.getTime()))return{text:"Deadline unavailable",cls:""};
+if(task.done)return{text:"✓ Completed",cls:"done-label"};
 
- const now=new Date();
- const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
- const dueDay=new Date(date.getFullYear(),date.getMonth(),date.getDate());
- const days=Math.round((dueDay-today)/86400000);
+const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const dueDay=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+const days=Math.round((dueDay-today)/86400000);
 
- if(days<0)return{text:"Overdue by "+Math.abs(days)+" day(s)",cls:"overdue"};
- if(days===0)return{text:"Due today",cls:"today"};
- if(days===1)return{text:"1 day left",cls:""};
- return{text:days+" days left",cls:""};
+if(days<0)return{text:"Overdue by "+Math.abs(days)+" day(s)",cls:"overdue"};
+if(days===0)return{text:"Due today",cls:"today"};
+if(days===1)return{text:"1 day left",cls:""};
+return{text:days+" days left",cls:""};
 }
 
 function render(){
- const total=tasks.length;
- const completed=tasks.filter(task=>task.done).length;
- const pending=total-completed;
- const percent=total?Math.round(completed/total*100):0;
+const total=tasks.length;
+const completed=tasks.filter(task=>task.done).length;
+const pending=total-completed;
+const percent=total?Math.round(completed/total*100):0;
 
- $("totalTasks").textContent=total;
- $("completedTasks").textContent=completed;
- $("pendingTasks").textContent=pending;
- $("completionRate").textContent=percent+"%";
- $("taskCount").textContent=total+(total===1?" task":" tasks");
- $("ringPercent").textContent=percent+"%";
+$("totalTasks").textContent=total;
+$("completedTasks").textContent=completed;
+$("pendingTasks").textContent=pending;
+$("completionRate").textContent=percent+"%";
+$("taskCount").textContent=total+(total===1?" task":" tasks");
+$("ringPercent").textContent=percent+"%";
 
- $("progressRing").style.background=
-  `conic-gradient(var(--purple) ${percent}%,var(--panel2) ${percent}%)`;
+$("progressRing").style.background=
+`conic-gradient(var(--purple) ${percent}%,var(--panel2) ${percent}%)`;
 
- $("completedLabel").textContent=percent+"%";
- $("remainingLabel").textContent=(100-percent)+"%";
- $("completedBar").style.width=percent+"%";
- $("remainingBar").style.width=(100-percent)+"%";
+$("completedLabel").textContent=percent+"%";
+$("remainingLabel").textContent=(100-percent)+"%";
+$("completedBar").style.width=percent+"%";
+$("remainingBar").style.width=(100-percent)+"%";
 
- $("progressMessage").textContent=total===0
-  ?"A fresh beginning. Add tasks and complete them to see your progress grow."
-  :percent===100
-   ?"Wonderful work! You have completed all your tasks."
-   :pending+" task"+(pending===1?"":"s")+" still to go. Keep taking one step at a time.";
+$("progressMessage").textContent=total===0
+?"A fresh beginning. Add tasks and complete them to see your progress grow."
+:percent===100
+?"Wonderful work! You have completed all your tasks."
+:pending+" task"+(pending===1?"":"s")+" still to go. Keep taking one step at a time.";
 
- const filtered=tasks.filter(task=>
-  currentFilter==="all"||
-  (currentFilter==="completed"?task.done:!task.done)
- );
+const filtered=tasks.filter(task=>
+currentFilter==="all"||
+(currentFilter==="completed"?task.done:!task.done)
+);
 
- $("shownCount").textContent=filtered.length+" shown";
- $("taskList").innerHTML="";
+$("shownCount").textContent=filtered.length+" shown";
+$("taskList").innerHTML="";
 
- if(!filtered.length){
-  $("taskList").innerHTML=
-   `<div class="empty">${total?"No tasks in this filter.":"Your plans will appear here."}</div>`;
-  return;
- }
+if(!filtered.length){
+$("taskList").innerHTML=
+`<div class="empty">${total?"No tasks in this filter.":"Your plans will appear here."}</div>`;
+return;
+}
 
- filtered.forEach(task=>{
-  const item=document.createElement("div");
-  item.className="task"+(task.done?" done":"");
+filtered.forEach(task=>{
+const item=document.createElement("div");
+item.className="task"+(task.done?" done":"");
 
-  const check=document.createElement("input");
-  check.type="checkbox";
-  check.className="task-check";
-  check.checked=!!task.done;
-  check.setAttribute("aria-label","Mark task complete");
-  check.addEventListener("change",()=>{
-   task.done=check.checked;
-   saveTasks();
-  });
+const check=document.createElement("input");
+check.type="checkbox";
+check.className="task-check";
+check.checked=!!task.done;
+check.setAttribute("aria-label","Mark task complete");
+check.addEventListener("change",()=>{
+task.done=check.checked;
+saveTasks();
+});
 
-  const info=document.createElement("div");
-  info.className="task-info";
+const info=document.createElement("div");
+info.className="task-info";
 
-  const title=document.createElement("div");
-  title.className="task-title";
-  title.textContent=task.title||"Untitled task";
+const title=document.createElement("div");
+title.className="task-title";
+title.textContent=task.title||"Untitled task";
 
-  const meta=document.createElement("div");
-  meta.className="task-meta";
-  meta.textContent=task.dueDate
-   ?"Scheduled: "+new Date(task.dueDate+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})
-   :"Your task";
+const meta=document.createElement("div");
+meta.className="task-meta";
+meta.textContent=task.dueDate
+?"Scheduled: "+new Date(task.dueDate+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})
+:"Your task";
 
-  const deadline=document.createElement("div");
-  deadline.className="task-deadline";
-  const deadlineInfo=getDeadline(task);
-  deadline.textContent=deadlineInfo.text;
-  if(deadlineInfo.cls)deadline.classList.add(deadlineInfo.cls);
+const deadline=document.createElement("div");
+deadline.className="task-deadline";
+const deadlineInfo=getDeadline(task);
+deadline.textContent=deadlineInfo.text;
+if(deadlineInfo.cls)deadline.classList.add(deadlineInfo.cls);
 
-  info.append(title,meta,deadline);
+info.append(title,meta,deadline);
 
-  const priority=document.createElement("span");
-  priority.className="priority "+(task.priority||"Medium");
-  priority.textContent=task.priority||"Medium";
+const priority=document.createElement("span");
+priority.className="priority "+(task.priority||"Medium");
+priority.textContent=task.priority||"Medium";
 
-  const del=document.createElement("button");
-  del.className="delete-task";
-  del.type="button";
-  del.textContent="✕";
-  del.title="Delete task";
-  del.setAttribute("aria-label","Delete task");
-  del.addEventListener("click",()=>{
-   tasks=tasks.filter(t=>t.id!==task.id);
-   saveTasks();
-   notify("Task deleted.");
-  });
+const del=document.createElement("button");
+del.className="delete-task";
+del.type="button";
+del.textContent="✕";
+del.title="Delete task";
+del.setAttribute("aria-label","Delete task");
+del.addEventListener("click",()=>{
+tasks=tasks.filter(t=>t.id!==task.id);
+saveTasks();
+notify("Task deleted.");
+});
 
-  item.append(check,info,priority,del);
-  $("taskList").appendChild(item);
- });
+item.append(check,info,priority,del);
+$("taskList").appendChild(item);
+});
 }
 
 $("taskForm").addEventListener("submit",function(event){
- event.preventDefault();
+event.preventDefault();
 
- const title=$("taskInput").value.trim();
- const dueDate=$("taskDate").value;
- const priority=$("taskPriority").value||"Medium";
+const title=$("taskInput").value.trim();
+const dueDate=$("taskDate").value;
+const priority=$("taskPriority").value||"Medium";
 
- if(!title){
-  notify("Please enter a task name.");
-  $("taskInput").focus();
-  return;
- }
+if(!title){
+notify("Please enter a task name.");
+$("taskInput").focus();
+return;
+}
 
- const newTask={
-  id:Date.now().toString()+"-"+Math.random().toString(36).slice(2),
-  title,priority,done:false,dueDate:dueDate||"",
-  createdAt:new Date().toISOString()
- };
+const newTask={
+id:Date.now().toString()+"-"+Math.random().toString(36).slice(2),
+title,priority,done:false,dueDate:dueDate||"",
+createdAt:new Date().toISOString()
+};
 
- const updatedTasks=[newTask,...tasks];
+const updatedTasks=[newTask,...tasks];
 
- try{
-  localStorage.setItem("auvyqoTasks",JSON.stringify(updatedTasks));
-  tasks=updatedTasks;
- }catch(error){
-  notify("Task could not be saved. Check browser storage.");
-  return;
- }
+try{
+localStorage.setItem("auvyqoTasks",JSON.stringify(updatedTasks));
+tasks=updatedTasks;
+}catch(error){
+notify("Task could not be saved. Check browser storage.");
+return;
+}
 
- $("taskInput").value="";
- $("taskDate").value="";
- $("taskPriority").value="Medium";
+$("taskInput").value="";
+$("taskDate").value="";
+$("taskPriority").value="Medium";
 
- currentFilter="all";
- document.querySelectorAll(".filter").forEach(button=>{
-  button.classList.toggle("active",button.dataset.filter==="all");
- });
+currentFilter="all";
+document.querySelectorAll(".filter").forEach(button=>{
+button.classList.toggle("active",button.dataset.filter==="all");
+});
 
- render();
- notify("Task added successfully.");
- $("taskInput").focus();
+render();
+notify("Task added successfully.");
+$("taskInput").focus();
 });
 
 document.querySelectorAll(".filter").forEach(button=>{
- button.addEventListener("click",()=>{
-  currentFilter=button.dataset.filter;
-  document.querySelectorAll(".filter").forEach(b=>{
-   b.classList.toggle("active",b===button);
-  });
-  render();
- });
+button.addEventListener("click",()=>{
+currentFilter=button.dataset.filter;
+document.querySelectorAll(".filter").forEach(b=>{
+b.classList.toggle("active",b===button);
+});
+render();
+});
 });
 
 $("clearCompleted").addEventListener("click",()=>{
- const previous=tasks;
- tasks=tasks.filter(task=>!task.done);
+const previous=tasks;
+tasks=tasks.filter(task=>!task.done);
 
- if(tasks.length===previous.length){
-  notify("No completed tasks to clear.");
-  return;
- }
- if(saveTasks())notify("Completed tasks cleared.");
+if(tasks.length===previous.length){
+notify("No completed tasks to clear.");
+return;
+}
+if(saveTasks())notify("Completed tasks cleared.");
 });
 
-// QUICK NOTES
+/* QUICK NOTES */
 const savedNotes=safeRead("auvyqoQuickNotes","");
 $("quickNotes").value=typeof savedNotes==="string"?savedNotes:"";
 $("noteCount").textContent=$("quickNotes").value.length+" / 5000 characters";
 
 $("quickNotes").addEventListener("input",()=>{
- $("noteCount").textContent=$("quickNotes").value.length+" / 5000 characters";
+$("noteCount").textContent=$("quickNotes").value.length+" / 5000 characters";
 });
 
 $("saveNotes").addEventListener("click",()=>{
- try{
-  localStorage.setItem("auvyqoQuickNotes",JSON.stringify($("quickNotes").value));
-  notify("Your notes have been saved.");
- }catch(error){
-  notify("Unable to save notes.");
- }
+try{
+localStorage.setItem("auvyqoQuickNotes",JSON.stringify($("quickNotes").value));
+notify("Your notes have been saved.");
+}catch(error){
+notify("Unable to save notes.");
+}
 });
 
-// THEME
+/* THEME */
 function applyTheme(theme){
- document.body.classList.toggle("light",theme==="light");
- $("themeBtn").textContent=theme==="light"?"☾":"☀";
+document.body.classList.toggle("light",theme==="light");
+$("themeBtn").textContent=theme==="light"?"☾":"☀";
 }
 
 let theme=localStorage.getItem("auvyqoTheme")||"dark";
 applyTheme(theme);
 
 $("themeBtn").addEventListener("click",()=>{
- theme=theme==="light"?"dark":"light";
- localStorage.setItem("auvyqoTheme",theme);
- applyTheme(theme);
+theme=theme==="light"?"dark":"light";
+localStorage.setItem("auvyqoTheme",theme);
+applyTheme(theme);
 });
 
-// MOBILE NAVIGATION
+/* MOBILE NAVIGATION */
 $("menuBtn").addEventListener("click",()=>{
- $("sidebar").classList.toggle("open");
+$("sidebar").classList.toggle("open");
 });
 
 document.querySelector(".main").addEventListener("click",event=>{
- if(window.innerWidth<=760&&
- $("sidebar").classList.contains("open")&&
- !event.target.closest("#menuBtn")){
-  $("sidebar").classList.remove("open");
- }
+if(window.innerWidth<=760&&
+$("sidebar").classList.contains("open")&&
+!event.target.closest("#menuBtn")){
+$("sidebar").classList.remove("open");
+}
 });
 
-// PROFILE EDITING
+/* PROFILE EDITING */
 $("profileLink").addEventListener("click",event=>{
- event.preventDefault();
- location.href="onboarding.html";
+event.preventDefault();
+location.href="./onboarding.html";
 });
 
-// Update name if the profile is edited in another tab.
+/* PROFILE DROPDOWN */
+const profileMenu=$("profileMenu");
+const profileMenuBtn=$("profileMenuBtn");
+const logoutBtn=$("logoutBtn");
+
+profileMenuBtn.addEventListener("click",event=>{
+event.stopPropagation();
+
+const isOpen=profileMenu.classList.toggle("open");
+profileMenuBtn.setAttribute("aria-expanded",String(isOpen));
+});
+
+/* Close dropdown when clicking outside */
+document.addEventListener("click",event=>{
+if(!profileMenu.contains(event.target)){
+profileMenu.classList.remove("open");
+profileMenuBtn.setAttribute("aria-expanded","false");
+}
+});
+
+/* Close dropdown with Escape key */
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape"){
+profileMenu.classList.remove("open");
+profileMenuBtn.setAttribute("aria-expanded","false");
+}
+});
+
+/* LOGOUT */
+logoutBtn.addEventListener("click",()=>{
+const confirmed=confirm(
+"Are you sure you want to logout?\n\nYour saved Auvyqo data will be deleted from this device. You will need to set up your profile again."
+);
+
+if(!confirmed)return;
+
+/* Remove Auvyqo-related local storage */
+for(let i=localStorage.length-1;i>=0;i--){
+const key=localStorage.key(i);
+if(key && key.toLowerCase().startsWith("auvyqo")){
+localStorage.removeItem(key);
+}
+}
+
+/* Remove Auvyqo session data */
+for(let i=sessionStorage.length-1;i>=0;i--){
+const key=sessionStorage.key(i);
+if(key && key.toLowerCase().startsWith("auvyqo")){
+sessionStorage.removeItem(key);
+}
+}
+
+/* Return to onboarding */
+window.location.replace("./onboarding.html");
+});
+
+/* Update profile if edited in another tab */
 window.addEventListener("storage",event=>{
- if(event.key==="auvyqoProfile")loadUserProfile();
+if(event.key==="auvyqoProfile")loadUserProfile();
 });
 
 render();
 setInterval(render,60000);
 </script>
+
 </body>
 </html>
+```
