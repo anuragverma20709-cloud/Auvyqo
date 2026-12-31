@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "Auvyqo",
+  "short_name": "Auvyqo",
+  "description": "Your personal student productivity space.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090b16",
+  "theme_color": "#090b16",
+  "icons": [
+    {
+      "src": "./icons/auvyqo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

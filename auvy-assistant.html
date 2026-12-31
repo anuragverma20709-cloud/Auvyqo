@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#090b16">
+<link rel="apple-touch-icon" href="./icons/auvyqo-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>Auvy AI | Auvyqo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+ --bg:#080b18;
+ --panel:#11172a;
+ --panel2:#171e34;
+ --text:#f5f6ff;
+ --muted:#929bb5;
+ --border:#ffffff12;
+ --purple:#8065ff;
+ --cyan:#42d9e8;
+}
+body.light{
+ --bg:#f3f5fc;
+ --panel:#ffffff;
+ --panel2:#f0f2fa;
+ --text:#17213b;
+ --muted:#77819a;
+ --border:#dfe4f0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:'DM Sans',sans-serif;
+ background:var(--bg);color:var(--text);
+ min-height:100vh;transition:.25s;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.layout{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{
+ width:250px;flex-shrink:0;
+ background:var(--panel);
+ border-right:1px solid var(--border);
+ padding:25px 17px;
+ display:flex;flex-direction:column;
+ position:fixed;inset:0 auto 0 0;z-index:10;
+}
+.brand{
+ display:flex;align-items:center;gap:11px;
+ padding:0 9px 32px;
+ font-family:Manrope;font-size:23px;font-weight:800;
+}
+.brand-icon{
+ width:38px;height:38px;border-radius:12px;
+ display:grid;place-items:center;
+ color:white;font-size:20px;
+ background:linear-gradient(135deg,#6955f5,#a16aff);
+}
+.brand span{color:#937cff}
+.menu-label{
+ font-size:10px;color:var(--muted);
+ font-weight:800;letter-spacing:1.5px;
+ padding:0 12px;margin-bottom:12px;
+}
+.nav-link{
+ display:flex;align-items:center;gap:13px;
+ padding:12px;border-radius:11px;
+ color:var(--muted);font-size:13px;
+ font-weight:600;margin-bottom:5px;
+ transition:.2s;
+}
+.nav-link:hover,.nav-link.active{
+ color:white;background:linear-gradient(100deg,#7259f5,#9671ff);
+}
+.nav-link i{width:18px;text-align:center}
+.sidebar-bottom{margin-top:auto}
+.profile-mini{
+ display:flex;align-items:center;gap:11px;
+ padding:13px 8px;border-top:1px solid var(--border);
+}
+.avatar{
+ width:38px;height:38px;border-radius:50%;
+ background:linear-gradient(135deg,#6955f5,#42d9e8);
+ display:grid;place-items:center;color:white;
+ font-weight:800;overflow:hidden;flex-shrink:0;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.profile-mini strong{font-size:12px;display:block}
+.profile-mini small{font-size:10px;color:var(--muted)}
+
+/* Main */
+.main{
+ margin-left:250px;width:calc(100% - 250px);
+ min-width:0;
+}
+.topbar{
+ height:75px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 35px;background:var(--bg);
+}
+.top-title{font-family:Manrope;font-weight:800;font-size:17px}
+.top-right{display:flex;align-items:center;gap:17px}
+.theme-btn{
+ width:39px;height:39px;border:1px solid var(--border);
+ border-radius:11px;background:var(--panel);
+ color:var(--text);
+}
+.top-profile{display:flex;align-items:center;gap:10px}
+.top-profile strong{font-size:12px}
+.top-profile small{display:block;font-size:10px;color:var(--muted)}
+.mobile-menu{display:none}
+.content{max-width:1150px;margin:auto;padding:35px}
+
+/* Welcome */
+.welcome{
+ background:linear-gradient(115deg,#211b55,#30236e 55%,#172f58);
+ border:1px solid #ffffff16;
+ border-radius:22px;padding:30px;
+ position:relative;overflow:hidden;
+ margin-bottom:30px;
+}
+.welcome:after{
+ content:"✦";position:absolute;
+ right:55px;top:-30px;font-size:160px;
+ color:#ffffff0b;
+}
+.welcome .eyebrow{
+ color:#c4b8ff;font-size:11px;
+ font-weight:800;letter-spacing:1.5px;
+ margin-bottom:12px;
+}
+.welcome h1{
+ font-family:Manrope;font-size:30px;
+ margin-bottom:10px;position:relative;z-index:1;
+}
+.welcome p{
+ color:#d0cbed;font-size:13px;
+ position:relative;z-index:1;
+}
+.section-heading{
+ font-family:Manrope;font-size:19px;
+ margin-bottom:8px;
+}
+.section-sub{font-size:12px;color:var(--muted);margin-bottom:22px}
+
+/* AI card */
+.ai-card{
+ display:flex;align-items:center;gap:25px;
+ padding:28px;background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:20px;transition:.25s;
+}
+.ai-card:hover{border-color:#8065ff}
+.gemini-icon{
+ width:65px;height:65px;border-radius:19px;
+ display:grid;place-items:center;font-size:30px;
+ color:#a997ff;background:#8065ff20;flex-shrink:0;
+}
+.ai-info{flex:1}
+.ai-info h3{font-size:18px;margin-bottom:9px}
+.ai-info p{
+ color:var(--muted);font-size:13px;
+ line-height:1.7;max-width:570px;
+}
+.open-btn{
+ display:inline-flex;align-items:center;gap:10px;
+ padding:13px 20px;border-radius:11px;
+ color:white;font-size:12px;font-weight:800;
+ background:linear-gradient(110deg,#6554ee,#9871ff);
+ white-space:nowrap;transition:.2s;
+}
+.open-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.info-box{
+ margin-top:23px;padding:17px;
+ border:1px solid var(--border);
+ background:var(--panel);border-radius:14px;
+ display:flex;gap:12px;align-items:flex-start;
+}
+.info-box i{color:#a997ff;margin-top:3px}
+.info-box p{font-size:12px;color:var(--muted);line-height:1.7}
+.footer{
+ text-align:center;padding:30px;
+ color:var(--muted);font-size:11px;
+}
+
+/* Mobile */
+@media(max-width:800px){
+ .sidebar{transform:translateX(-100%);transition:.25s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}
+ .mobile-menu{display:inline-block}
+ .topbar{padding:0 17px}
+ .content{padding:22px 16px}
+ .ai-card{align-items:flex-start;flex-direction:column}
+ .open-btn{width:100%;justify-content:center}
+ .welcome h1{font-size:25px}
+}
+</style>
+</head>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Auvyqo is ready to install!"))
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
+</script>
+<body>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+
+ <div class="brand">
+  <div class="brand-icon">A</div>
+  <div>Auvy<span>qo</span></div>
+ </div>
+
+ <div class="menu-label">WORKSPACE</div>
+
+ <a href="index.html" class="nav-link">
+  <i class="fa-solid fa-house"></i> Dashboard
+ </a>
+
+ <a href="academic-tracker.html" class="nav-link">
+  <i class="fa-solid fa-graduation-cap"></i> Academic Tracker
+ </a>
+
+ <a href="smart-planner.html" class="nav-link">
+  <i class="fa-solid fa-calendar-check"></i> Smart Planner
+ </a>
+
+ <a href="exam-manager.html" class="nav-link">
+  <i class="fa-solid fa-clipboard-list"></i> Exam Manager
+ </a>
+
+ <a href="auvy-assistant.html" class="nav-link active">
+  <i class="fa-solid fa-wand-magic-sparkles"></i> AI Assistant
+ </a>
+
+ <div class="sidebar-bottom">
+  <div class="menu-label">ACCOUNT</div>
+  <div class="profile-mini">
+   <div class="avatar" id="sideAvatar">A</div>
+   <div>
+    <strong id="sideName">Student</strong>
+    <small>Auvyqo Member</small>
+   </div>
+  </div>
+ </div>
+
+</aside>
+
+<main class="main">
+
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:14px">
+   <button class="theme-btn mobile-menu" onclick="toggleSidebar()">
+    <i class="fa-solid fa-bars"></i>
+   </button>
+   <div class="top-title">AI Assistant</div>
+  </div>
+
+  <div class="top-right">
+   <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">
+    <i class="fa-solid fa-circle-half-stroke"></i>
+   </button>
+   <div class="top-profile">
+    <div class="avatar" id="topAvatar">A</div>
+    <div>
+     <strong id="topName">Student</strong>
+     <small>My Profile</small>
+    </div>
+   </div>
+  </div>
+ </header>
+
+ <div class="content">
+
+  <section class="welcome">
+   <div class="eyebrow">YOUR PERSONAL AI SPACE</div>
+   <h1>Hello, <span id="welcomeName">Student</span> 👋</h1>
+   <p>Your learning journey deserves smarter tools. Let's get started.</p>
+  </section>
+
+  <h2 class="section-heading">Choose Your AI Assistant</h2>
+  <p class="section-sub">Open your preferred AI learning companion.</p>
+
+  <section class="ai-card">
+   <div class="gemini-icon">
+    <i class="fa-solid fa-gem"></i>
+   </div>
+
+   <div class="ai-info">
+    <h3>Google Gemini</h3>
+    <p>
+     Explore topics, ask academic questions, understand difficult
+     concepts and get help with your studies using Google's AI assistant.
+    </p>
+   </div>
+
+   <a class="open-btn"
+      href="https://gemini.google.com/"
+      target="_blank"
+      rel="noopener noreferrer">
+    Open Gemini <i class="fa-solid fa-arrow-up-right-from-square"></i>
+   </a>
+  </section>
+
+  <div class="info-box">
+   <i class="fa-solid fa-circle-info"></i>
+   <p>
+    Gemini opens on its official website in a new tab.
+    You may need to sign in to use its features.
+    Auvyqo does not store your Gemini conversations.
+   </p>
+  </div>
+
+ </div>
+
+ <footer class="footer">
+  Made with purpose · Auvyqo
+ </footer>
+
+</main>
+</div>
+
+<script>
+function toggleTheme(){
+ const light=document.body.classList.toggle("light");
+ localStorage.setItem("auvyqoTheme",light?"light":"dark");
+}
+
+function toggleSidebar(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+
+function loadProfile(){
+ let profile={};
+ try{
+  profile=JSON.parse(localStorage.getItem("auvyqoProfile"))||{};
+ }catch(e){profile={};}
+
+ const name=
+  profile.name||
+  profile.fullName||
+  profile.username||
+  "Student";
+
+ document.getElementById("topName").textContent=name;
+ document.getElementById("sideName").textContent=name;
+ document.getElementById("welcomeName").textContent=name;
+
+ const photo=
+  profile.photo||
+  profile.profilePhoto||
+  profile.avatar||
+  "";
+
+ if(photo){
+  document.getElementById("topAvatar").innerHTML=
+   '<img src="'+photo+'" alt="Profile">';
+  document.getElementById("sideAvatar").innerHTML=
+   '<img src="'+photo+'" alt="Profile">';
+ }else{
+  const initial=name.charAt(0).toUpperCase();
+  document.getElementById("topAvatar").textContent=initial;
+  document.getElementById("sideAvatar").textContent=initial;
+ }
+}
+
+const savedTheme=localStorage.getItem("auvyqoTheme");
+if(savedTheme==="light"){
+ document.body.classList.add("light");
+}
+loadProfile();
+</script>
+
+</body>
+</html>

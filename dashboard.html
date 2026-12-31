@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#090b16">
+<link rel="apple-touch-icon" href="./icons/auvyqo-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<title>Dashboard | Auvyqo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#090b16;--panel:#111525;--panel2:#171c30;--text:#f4f5ff;
+--muted:#9299b3;--line:rgba(255,255,255,.075);
+--purple:#9274ff;--cyan:#52d9e9;--green:#51d6a0;
+--shadow:0 18px 55px rgba(0,0,0,.22)
+}
+body.light{
+--bg:#f5f6fc;--panel:#fff;--panel2:#f0f1fa;--text:#171a2d;
+--muted:#737b94;--line:rgba(25,30,60,.09);
+--shadow:0 15px 45px rgba(40,45,90,.07)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:.25s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;padding:27px 18px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:20;transition:.25s}
+.brand{font:800 25px 'Plus Jakarta Sans';letter-spacing:-1.3px;padding:0 12px 34px}
+.brand span{color:var(--purple)}
+.nav-label{font-size:10px;letter-spacing:1.6px;color:var(--muted);font-weight:800;padding:0 12px;margin:13px 0}
+.nav-link{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;color:var(--muted);font-size:13px;font-weight:600;margin:3px 0;transition:.2s}
+.nav-link:hover,.nav-link.active{background:rgba(146,116,255,.12);color:var(--purple)}
+.nav-icon{width:22px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto}
+.profile-mini{display:flex;align-items:center;gap:11px;padding:14px 10px;border-top:1px solid var(--line)}
+.avatar{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#8e70ff,#4acfe2);display:grid;place-items:center;color:white;font-weight:800;flex-shrink:0}
+.profile-mini strong{font-size:12px;display:block;overflow-wrap:anywhere}
+.profile-mini small{font-size:10px;color:var(--muted)}
+.main{margin-left:250px;padding:25px 38px 35px;max-width:1700px}
+.topbar{height:42px;display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.breadcrumb b{color:var(--text)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:38px;height:38px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;font-size:16px}
+.menu-btn{display:none}
+.hero{min-height:230px;border:1px solid rgba(146,116,255,.24);border-radius:23px;padding:31px 34px;position:relative;overflow:hidden;background:radial-gradient(circle at 82% 35%,rgba(82,217,233,.13),transparent 28%),radial-gradient(circle at 65% 100%,rgba(146,116,255,.18),transparent 35%),linear-gradient(120deg,#15172f,#191b3c 55%,#172b42);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#a995ff;margin-bottom:15px}
+.hero h1{font:800 clamp(27px,3vw,37px) 'Plus Jakarta Sans';letter-spacing:-1.5px;line-height:1.2;margin-bottom:9px;color:#fff;overflow-wrap:anywhere}
+.hero h1 span{color:#a995ff}
+.hero h2{font-size:17px;color:#fff;margin-bottom:9px}
+.hero p{font-size:13px;color:#b4bad4;max-width:480px;line-height:1.7}
+.hero-buttons{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{border:0;border-radius:11px;padding:12px 17px;font-size:12px;font-weight:700;transition:.2s}
+.btn-primary{background:linear-gradient(120deg,#9274ff,#6b83ff);color:white}
+.btn-secondary{background:rgba(255,255,255,.08);color:white;border:1px solid rgba(255,255,255,.13)}
+.btn:hover{transform:translateY(-2px)}
+.hero-art{width:180px;height:170px;position:relative;display:grid;place-items:center;flex-shrink:0}
+.orbit{position:absolute;border:1px solid rgba(146,116,255,.35);border-radius:50%;animation:spin 15s linear infinite}
+.orbit.one{width:145px;height:145px}
+.orbit.two{width:112px;height:112px;border-color:rgba(82,217,233,.4);animation-direction:reverse;animation-duration:11s}
+.orbit:after{content:"";position:absolute;width:7px;height:7px;background:var(--cyan);border-radius:50%;top:12px;left:25px;box-shadow:0 0 15px var(--cyan)}
+.hero-logo{width:77px;height:77px;border-radius:25px;background:linear-gradient(145deg,#9478ff,#3eafc9);display:grid;place-items:center;color:white;font:800 37px 'Plus Jakarta Sans';box-shadow:0 0 45px rgba(146,116,255,.3);z-index:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.section{margin-top:34px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}
+.section-kicker{font-size:9px;letter-spacing:1.7px;color:var(--purple);font-weight:800;margin-bottom:6px}
+.section-head h2{font:800 20px 'Plus Jakarta Sans';letter-spacing:-.5px}
+.section-head p{font-size:11px;color:var(--muted);margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}
+.stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.stat-icon{width:34px;height:34px;border-radius:11px;background:rgba(146,116,255,.12);display:grid;place-items:center;color:var(--purple);font-size:16px}
+.stat-label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.5px}
+.stat-value{font:800 27px 'Plus Jakarta Sans';margin-bottom:4px}
+.stat-note{font-size:10px;color:var(--muted)}
+.planner-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px;min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.panel-head h3{font:700 14px 'Plus Jakarta Sans'}
+.panel-head small{color:var(--muted);font-size:10px}
+.task-form{display:grid;grid-template-columns:minmax(0,1fr) 115px 42px;gap:8px}
+.task-form-bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:9px;margin-bottom:15px}
+.field{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;font-size:11px;outline:none;min-width:0}
+.field:focus{border-color:var(--purple)}
+.field option{background:var(--panel);color:var(--text)}
+.add-btn{background:var(--purple);color:white;border:0;border-radius:10px;font-size:19px}
+.filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.filter{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:7px 11px;font-size:10px}
+.filter.active{background:rgba(146,116,255,.14);color:var(--purple);border-color:rgba(146,116,255,.25)}
+.task-list{display:grid;gap:8px}
+.task{display:flex;align-items:center;gap:10px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:11px}
+.task-check{width:17px;height:17px;accent-color:var(--purple);flex-shrink:0}
+.task-info{flex:1;min-width:0}
+.task-title{font-size:11px;font-weight:700;overflow-wrap:anywhere}
+.task.done .task-title{text-decoration:line-through;color:var(--muted)}
+.task-meta{font-size:9px;color:var(--muted);margin-top:5px;line-height:1.5}
+.task-deadline{font-size:9px;font-weight:700;color:var(--cyan);margin-top:5px}
+.task-deadline.overdue{color:#ff8294}
+.task-deadline.today{color:#ffc66e}
+.task-deadline.done-label{color:var(--green)}
+.priority{font-size:9px;padding:5px 7px;border-radius:6px;background:rgba(146,116,255,.12);color:var(--purple);white-space:nowrap}
+.priority.High{background:rgba(255,100,120,.12);color:#ff8294}
+.priority.Low{background:rgba(81,214,160,.12);color:var(--green)}
+.delete-task{border:0;background:transparent;color:var(--muted);padding:5px}
+.empty{text-align:center;color:var(--muted);font-size:11px;padding:28px 10px}
+.clear-btn{border:0;background:none;color:var(--muted);font-size:10px}
+.progress-center{text-align:center;padding:10px 0 15px}
+.ring{width:145px;height:145px;border-radius:50%;margin:0 auto 13px;display:grid;place-items:center;background:conic-gradient(var(--purple) 0%,var(--panel2) 0);position:relative}
+.ring:before{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--panel)}
+.ring-inner{position:relative;z-index:1}
+.ring-inner strong{font:800 27px 'Plus Jakarta Sans';display:block}
+.ring-inner small{font-size:9px;color:var(--muted)}
+.progress-center p{font-size:11px;color:var(--muted);line-height:1.6}
+.progress-line{margin-top:15px}
+.progress-label{display:flex;justify-content:space-between;font-size:10px;margin-bottom:7px}
+.progress-label span:last-child{color:var(--muted)}
+.track{height:6px;border-radius:20px;background:var(--panel2);overflow:hidden}
+.track-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:20px;transition:.3s}
+.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.module{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;transition:.2s;min-width:0;display:flex;flex-direction:column}
+.module:hover{transform:translateY(-4px);border-color:rgba(146,116,255,.45);box-shadow:var(--shadow)}
+.module-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:rgba(146,116,255,.13);color:var(--purple);margin-bottom:15px}
+.module h3{font:700 13px 'Plus Jakarta Sans';margin-bottom:7px}
+.module p{font-size:10px;color:var(--muted);line-height:1.6;min-height:48px}
+.module-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:15px}
+.available{font-size:8px;letter-spacing:.8px;font-weight:800;color:var(--green)}
+.module-arrow{color:var(--purple);font-size:15px}
+.notes-panel textarea{min-height:120px;resize:vertical;line-height:1.6}
+.notes-actions{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
+.notes-actions small{font-size:10px;color:var(--muted)}
+.reminder{margin-top:30px;padding:21px 24px;border-radius:15px;background:linear-gradient(110deg,rgba(146,116,255,.13),rgba(82,217,233,.06));border:1px solid rgba(146,116,255,.15)}
+.reminder strong{font:700 14px 'Plus Jakarta Sans'}
+.reminder p{font-size:11px;color:var(--muted);line-height:1.7;margin-top:7px}
+/* EDUFIX RESOURCE SECTION */
+.edufix-card{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:22px;
+ padding:25px 27px;
+ border-radius:18px;
+ border:1px solid rgba(146,116,255,.25);
+ background:
+ radial-gradient(circle at 85% 20%,rgba(82,217,233,.12),transparent 30%),
+ linear-gradient(120deg,var(--panel),var(--panel2));
+ text-decoration:none;
+ transition:.25s;
+ overflow:hidden;
+}
+
+.edufix-card:hover{
+ transform:translateY(-3px);
+ border-color:var(--purple);
+ box-shadow:var(--shadow);
+}
+
+.edufix-content{min-width:0}
+
+.edufix-tag{
+ display:inline-block;
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:1.5px;
+ color:var(--purple);
+ margin-bottom:10px;
+}
+
+.edufix-card h2{
+ font:800 22px 'Plus Jakarta Sans';
+ letter-spacing:-.7px;
+ margin-bottom:8px;
+}
+
+.edufix-card p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.7;
+ max-width:520px;
+}
+
+.edufix-resources{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:15px;
+}
+
+.edufix-resources span{
+ padding:7px 10px;
+ border-radius:8px;
+ background:rgba(146,116,255,.10);
+ color:var(--purple);
+ font-size:9px;
+ font-weight:700;
+}
+
+.edufix-action{
+ flex-shrink:0;
+ padding:13px 19px;
+ border-radius:11px;
+ background:linear-gradient(120deg,#9274ff,#6b83ff);
+ color:white;
+ font-size:11px;
+ font-weight:800;
+}
+
+@media(max-width:600px){
+ .edufix-card{
+  flex-direction:column;
+  align-items:flex-start;
+  padding:21px;
+ }
+ .edufix-action{width:100%;text-align:center}
+}
+footer{text-align:center;padding:30px 0 5px;color:var(--muted);font-size:10px;line-height:1.8}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--panel2);border:1px solid var(--line);padding:12px 17px;border-radius:11px;font-size:11px;box-shadow:var(--shadow);z-index:50;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1100px){.modules{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+.sidebar{transform:translateX(-100%);box-shadow:var(--shadow)}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;padding:17px 16px 28px}
+.menu-btn{display:block}
+.hero{padding:25px 22px;min-height:205px}
+.hero-art{width:125px;transform:scale(.85)}
+.planner-grid{grid-template-columns:1fr}
+.topbar{margin-bottom:19px}
+}
+@media(max-width:480px){
+.hero-art{display:none}
+.hero h1{font-size:27px}
+.stats{gap:9px}
+.stat{padding:14px}
+.stat-value{font-size:23px}
+.modules{gap:9px}
+.module{padding:14px}
+.module p{min-height:65px}
+.task-form{grid-template-columns:minmax(0,1fr) 95px 40px}
+.panel{padding:15px}
+.task-form-bottom{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+
+<body>
+<aside class="sidebar" id="sidebar">
+ <div class="brand">Auvy<span>qo.</span></div>
+ <div class="nav-label">YOUR WORKSPACE</div>
+ <a class="nav-link active" href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+ <a class="nav-link" href="smart-planner.html"><span class="nav-icon">◷</span>Smart Planner</a>
+ <a class="nav-link" href="academic-tracker.html"><span class="nav-icon">▦</span>Academic Tracker</a>
+ <a class="nav-link" href="exam-manager.html"><span class="nav-icon">▣</span>Exam Manager</a>
+ <a class="nav-link" href="auvy-assistant.html"><span class="nav-icon">✧</span>Auvy AI</a>
+ <div class="nav-label">YOUR ACCOUNT</div>
+ <a class="nav-link" href="onboarding.html" id="profileLink"><span class="nav-icon">◎</span>My Profile</a>
+ <a class="nav-link" href="index.html"><span class="nav-icon">↗</span>Visit Auvyqo</a>
+ <div class="sidebar-bottom">
+  <div class="profile-mini">
+   <div class="avatar" id="miniAvatar">A</div>
+   <div><strong id="miniName">Student</strong><small id="miniClass">Your class</small></div>
+  </div>
+ </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <div style="display:flex;align-items:center;gap:12px">
+  <button class="icon-btn menu-btn" id="menuBtn">☰</button>
+  <div class="breadcrumb">Workspace / <b>Dashboard</b></div>
+ </div>
+ <div class="top-actions">
+  <span class="breadcrumb" id="todayDate"></span>
+  <button class="icon-btn" id="themeBtn">☀</button>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="hero-copy">
+  <div class="eyebrow">YOUR PERSONAL ACADEMIC UNIVERSE</div>
+  <h1 id="greeting">Hello, Student.</h1>
+  <h2>Your next chapter starts here.</h2>
+  <p>A space to organise your learning, build consistency and move towards your goals.</p>
+  <div class="hero-buttons">
+   <a class="btn btn-primary" href="#planner">Open my planner ↗</a>
+   <a class="btn btn-secondary" href="#modules">Explore modules</a>
+  </div>
+ </div>
+ <div class="hero-art">
+  <div class="orbit one"></div><div class="orbit two"></div>
+  <div class="hero-logo">A.</div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><div class="section-kicker">YOUR OVERVIEW</div><h2>Academic snapshot</h2><p>A quick look at your current workspace.</p></div></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-top"><span class="stat-label">TOTAL TASKS</span><span class="stat-icon">☷</span></div><div class="stat-value" id="totalTasks">0</div><div class="stat-note">Tasks in your planner</div></div>
+  <div class="stat"><div class="stat-top"><span class="stat-label">COMPLETED</span><span class="stat-icon">✓</span></div><div class="stat-value" id="completedTasks">0</div><div class="stat-note">Tasks you have finished</div></div>
+  <div class="stat"><div class="stat-top"><span class="stat-label">TO DO</span><span class="stat-icon">◷</span></div><div class="stat-value" id="pendingTasks">0</div><div class="stat-note">Tasks still remaining</div></div>
+  <div class="stat"><div class="stat-top"><span class="stat-label">COMPLETION</span><span class="stat-icon">↗</span></div><div class="stat-value" id="completionRate">0%</div><div class="stat-note">Your task completion rate</div></div>
+ </div>
+</section>
+
+<section class="section" id="planner">
+ <div class="section-head"><div><div class="section-kicker">PLAN YOUR DAY</div><h2>Your productivity space</h2><p>Turn your plans into small, achievable steps.</p></div></div>
+ <div class="planner-grid">
+  <div class="panel">
+   <div class="panel-head"><h3>My task planner</h3><small id="taskCount">0 tasks</small></div>
+   <form id="taskForm">
+    <div class="task-form">
+     <input class="field" id="taskInput" type="text" placeholder="What do you need to do?" maxlength="120" required>
+     <select class="field" id="taskPriority">
+      <option value="Medium">Medium</option><option value="High">High</option><option value="Low">Low</option>
+     </select>
+     <button class="add-btn" type="submit" aria-label="Add task">+</button>
+    </div>
+    <div class="task-form-bottom">
+     <input class="field" type="date" id="taskDate" aria-label="Task date (optional)">
+    </div>
+   </form>
+   <div class="filters">
+    <button type="button" class="filter active" data-filter="all">All</button>
+    <button type="button" class="filter" data-filter="pending">Pending</button>
+    <button type="button" class="filter" data-filter="completed">Completed</button>
+    <span style="margin-left:auto;font-size:9px;color:var(--muted)" id="shownCount">0 shown</span>
+   </div>
+   <div class="task-list" id="taskList"><div class="empty">Your plans will appear here.</div></div>
+   <div style="display:flex;justify-content:flex-end;margin-top:12px"><button type="button" class="clear-btn" id="clearCompleted">Clear completed</button></div>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><h3>Progress overview</h3><small>Updates automatically</small></div>
+   <div class="progress-center">
+    <div class="ring" id="progressRing"><div class="ring-inner"><strong id="ringPercent">0%</strong><small>COMPLETED</small></div></div>
+    <p id="progressMessage">A fresh beginning.<br>Add tasks and complete them to see your progress grow.</p>
+   </div>
+   <div class="progress-line"><div class="progress-label"><span>Completed</span><span id="completedLabel">0%</span></div><div class="track"><div class="track-fill" id="completedBar"></div></div></div>
+   <div class="progress-line"><div class="progress-label"><span>Remaining</span><span id="remainingLabel">0%</span></div><div class="track"><div class="track-fill" id="remainingBar" style="background:var(--cyan)"></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="modules">
+ <div class="section-head"><div><div class="section-kicker">EXPLORE YOUR UNIVERSE</div><h2>Your academic modules</h2><p>Four focused tools for your academic journey.</p></div></div>
+ <div class="modules">
+  <a class="module" href="smart-planner.html"><div class="module-icon">◷</div><h3>Smart Planner</h3><p>Plan your day, organise your week and track your study goals.</p><div class="module-bottom"><span class="available">AVAILABLE</span><span class="module-arrow">↗</span></div></a>
+  <a class="module" href="academic-tracker.html"><div class="module-icon">▦</div><h3>Academic Tracker</h3><p>Track subjects, chapters and your learning progress.</p><div class="module-bottom"><span class="available">AVAILABLE</span><span class="module-arrow">↗</span></div></a>
+  <a class="module" href="exam-manager.html"><div class="module-icon">▣</div><h3>Exam Manager</h3><p>Organise exams, countdowns and preparation progress.</p><div class="module-bottom"><span class="available">AVAILABLE</span><span class="module-arrow">↗</span></div></a>
+  <a class="module" href="auvy-assistant.html"><div class="module-icon">✧</div><h3>Auvy AI</h3><p>Your academic assistant for study guidance and learning support.</p><div class="module-bottom"><span class="available">AI MODULE</span><span class="module-arrow">↗</span></div></a>
+ </div>
+</section>
+<!-- EDUFIX STUDY RESOURCES -->
+<section class="section">
+ <div class="section-head">
+  <div>
+   <div class="section-kicker">YOUR LEARNING HUB</div>
+   <h2>Study Resources</h2>
+   <p>Everything you need to support your academic journey.</p>
+  </div>
+ </div>
+
+ <a class="edufix-card"
+    href="https://anuragverma20709-cloud.github.io/Edufix/"
+    target="_blank"
+    rel="noopener noreferrer">
+
+  <div class="edufix-content">
+   <span class="edufix-tag">AU VYQO × EDUFIX</span>
+
+   <h2>Study smarter with Edufix.</h2>
+
+   <p>
+    Access your study resources, NCERT books, chapter-wise notes,
+    important questions and previous year papers in one place.
+   </p>
+
+   <div class="edufix-resources">
+    <span>NCERT Books</span>
+    <span>Notes</span>
+    <span>Important Questions</span>
+    <span>PYQs</span>
+   </div>
+  </div>
+
+  <div class="edufix-action">
+   Explore Edufix ↗
+  </div>
+
+ </a>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><div class="section-kicker">YOUR PERSONAL SPACE</div><h2>Quick notes</h2><p>Keep important thoughts close at hand.</p></div></div>
+ <div class="panel notes-panel">
+  <div class="panel-head"><h3>✎ Personal notebook</h3><small>Saved on this device</small></div>
+  <textarea class="field" id="quickNotes" maxlength="5000" placeholder="Write down an idea, reminder or something important..."></textarea>
+  <div class="notes-actions"><small id="noteCount">0 / 5000 characters</small><button class="btn btn-primary" id="saveNotes" type="button">Save notes ✓</button></div>
+ </div>
+</section>
+
+<div class="reminder">
+ <div class="eyebrow" style="margin-bottom:8px">✦ A SMALL REMINDER</div>
+ <strong>Progress is a process, not a race.</strong>
+ <p>You don't need to complete everything at once. Focus on what matters today, give yourself room to learn and keep moving forward.</p>
+</div>
+<footer>© 2027 Auvyqo. Your Personal Academic Universe.<br>Think. Organise. Grow. ✦</footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+function safeRead(key,fallback){
+ try{
+  const value=localStorage.getItem(key);
+  return value===null?fallback:JSON.parse(value);
+ }catch(error){return fallback;}
+}
+
+function notify(message){
+ const toast=$("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(notify.timer);
+ notify.timer=setTimeout(()=>toast.classList.remove("show"),2300);
+}
+
+// USER PROFILE
+function loadUserProfile(){
+ const profile=safeRead("auvyqoProfile",null);
+
+ if(!profile || !profile.firstName || !profile.lastName){
+  location.href="onboarding.html";
+  return;
+ }
+
+ const first=String(profile.firstName).trim();
+ const last=String(profile.lastName).trim();
+ const fullName=[first,last].filter(Boolean).join(" ");
+
+ $("greeting").textContent="Hello, "+first+".";
+ $("miniName").textContent=fullName;
+ $("miniClass").textContent=profile.studentClass
+  ? "Class "+profile.studentClass+" · "+(profile.board||"")
+  : "Your class";
+
+ $("miniAvatar").textContent=
+  (first.charAt(0)+(last.charAt(0)||"")).toUpperCase();
+
+ document.title="Dashboard | "+fullName+" | Auvyqo";
+}
+
+loadUserProfile();
+
+$("todayDate").textContent=new Date().toLocaleDateString("en-IN",{
+ weekday:"short",day:"numeric",month:"short",year:"numeric"
+});
+
+// TASKS
+let tasks=safeRead("auvyqoTasks",[]);
+if(!Array.isArray(tasks))tasks=[];
+let currentFilter="all";
+
+function saveTasks(){
+ try{
+  localStorage.setItem("auvyqoTasks",JSON.stringify(tasks));
+  render();
+  return true;
+ }catch(error){
+  notify("Unable to save. Device storage may be full.");
+  return false;
+ }
+}
+
+function getDeadline(task){
+ if(!task.dueDate)return{text:"No deadline set",cls:""};
+ const date=new Date(task.dueDate+"T00:00:00");
+ if(Number.isNaN(date.getTime()))return{text:"Deadline unavailable",cls:""};
+ if(task.done)return{text:"✓ Completed",cls:"done-label"};
+
+ const now=new Date();
+ const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const dueDay=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+ const days=Math.round((dueDay-today)/86400000);
+
+ if(days<0)return{text:"Overdue by "+Math.abs(days)+" day(s)",cls:"overdue"};
+ if(days===0)return{text:"Due today",cls:"today"};
+ if(days===1)return{text:"1 day left",cls:""};
+ return{text:days+" days left",cls:""};
+}
+
+function render(){
+ const total=tasks.length;
+ const completed=tasks.filter(task=>task.done).length;
+ const pending=total-completed;
+ const percent=total?Math.round(completed/total*100):0;
+
+ $("totalTasks").textContent=total;
+ $("completedTasks").textContent=completed;
+ $("pendingTasks").textContent=pending;
+ $("completionRate").textContent=percent+"%";
+ $("taskCount").textContent=total+(total===1?" task":" tasks");
+ $("ringPercent").textContent=percent+"%";
+
+ $("progressRing").style.background=
+  `conic-gradient(var(--purple) ${percent}%,var(--panel2) ${percent}%)`;
+
+ $("completedLabel").textContent=percent+"%";
+ $("remainingLabel").textContent=(100-percent)+"%";
+ $("completedBar").style.width=percent+"%";
+ $("remainingBar").style.width=(100-percent)+"%";
+
+ $("progressMessage").textContent=total===0
+  ?"A fresh beginning. Add tasks and complete them to see your progress grow."
+  :percent===100
+   ?"Wonderful work! You have completed all your tasks."
+   :pending+" task"+(pending===1?"":"s")+" still to go. Keep taking one step at a time.";
+
+ const filtered=tasks.filter(task=>
+  currentFilter==="all"||
+  (currentFilter==="completed"?task.done:!task.done)
+ );
+
+ $("shownCount").textContent=filtered.length+" shown";
+ $("taskList").innerHTML="";
+
+ if(!filtered.length){
+  $("taskList").innerHTML=
+   `<div class="empty">${total?"No tasks in this filter.":"Your plans will appear here."}</div>`;
+  return;
+ }
+
+ filtered.forEach(task=>{
+  const item=document.createElement("div");
+  item.className="task"+(task.done?" done":"");
+
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.className="task-check";
+  check.checked=!!task.done;
+  check.setAttribute("aria-label","Mark task complete");
+  check.addEventListener("change",()=>{
+   task.done=check.checked;
+   saveTasks();
+  });
+
+  const info=document.createElement("div");
+  info.className="task-info";
+
+  const title=document.createElement("div");
+  title.className="task-title";
+  title.textContent=task.title||"Untitled task";
+
+  const meta=document.createElement("div");
+  meta.className="task-meta";
+  meta.textContent=task.dueDate
+   ?"Scheduled: "+new Date(task.dueDate+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})
+   :"Your task";
+
+  const deadline=document.createElement("div");
+  deadline.className="task-deadline";
+  const deadlineInfo=getDeadline(task);
+  deadline.textContent=deadlineInfo.text;
+  if(deadlineInfo.cls)deadline.classList.add(deadlineInfo.cls);
+
+  info.append(title,meta,deadline);
+
+  const priority=document.createElement("span");
+  priority.className="priority "+(task.priority||"Medium");
+  priority.textContent=task.priority||"Medium";
+
+  const del=document.createElement("button");
+  del.className="delete-task";
+  del.type="button";
+  del.textContent="✕";
+  del.title="Delete task";
+  del.setAttribute("aria-label","Delete task");
+  del.addEventListener("click",()=>{
+   tasks=tasks.filter(t=>t.id!==task.id);
+   saveTasks();
+   notify("Task deleted.");
+  });
+
+  item.append(check,info,priority,del);
+  $("taskList").appendChild(item);
+ });
+}
+
+$("taskForm").addEventListener("submit",function(event){
+ event.preventDefault();
+
+ const title=$("taskInput").value.trim();
+ const dueDate=$("taskDate").value;
+ const priority=$("taskPriority").value||"Medium";
+
+ if(!title){
+  notify("Please enter a task name.");
+  $("taskInput").focus();
+  return;
+ }
+
+ const newTask={
+  id:Date.now().toString()+"-"+Math.random().toString(36).slice(2),
+  title,priority,done:false,dueDate:dueDate||"",
+  createdAt:new Date().toISOString()
+ };
+
+ const updatedTasks=[newTask,...tasks];
+
+ try{
+  localStorage.setItem("auvyqoTasks",JSON.stringify(updatedTasks));
+  tasks=updatedTasks;
+ }catch(error){
+  notify("Task could not be saved. Check browser storage.");
+  return;
+ }
+
+ $("taskInput").value="";
+ $("taskDate").value="";
+ $("taskPriority").value="Medium";
+
+ currentFilter="all";
+ document.querySelectorAll(".filter").forEach(button=>{
+  button.classList.toggle("active",button.dataset.filter==="all");
+ });
+
+ render();
+ notify("Task added successfully.");
+ $("taskInput").focus();
+});
+
+document.querySelectorAll(".filter").forEach(button=>{
+ button.addEventListener("click",()=>{
+  currentFilter=button.dataset.filter;
+  document.querySelectorAll(".filter").forEach(b=>{
+   b.classList.toggle("active",b===button);
+  });
+  render();
+ });
+});
+
+$("clearCompleted").addEventListener("click",()=>{
+ const previous=tasks;
+ tasks=tasks.filter(task=>!task.done);
+
+ if(tasks.length===previous.length){
+  notify("No completed tasks to clear.");
+  return;
+ }
+ if(saveTasks())notify("Completed tasks cleared.");
+});
+
+// QUICK NOTES
+const savedNotes=safeRead("auvyqoQuickNotes","");
+$("quickNotes").value=typeof savedNotes==="string"?savedNotes:"";
+$("noteCount").textContent=$("quickNotes").value.length+" / 5000 characters";
+
+$("quickNotes").addEventListener("input",()=>{
+ $("noteCount").textContent=$("quickNotes").value.length+" / 5000 characters";
+});
+
+$("saveNotes").addEventListener("click",()=>{
+ try{
+  localStorage.setItem("auvyqoQuickNotes",JSON.stringify($("quickNotes").value));
+  notify("Your notes have been saved.");
+ }catch(error){
+  notify("Unable to save notes.");
+ }
+});
+
+// THEME
+function applyTheme(theme){
+ document.body.classList.toggle("light",theme==="light");
+ $("themeBtn").textContent=theme==="light"?"☾":"☀";
+}
+
+let theme=localStorage.getItem("auvyqoTheme")||"dark";
+applyTheme(theme);
+
+$("themeBtn").addEventListener("click",()=>{
+ theme=theme==="light"?"dark":"light";
+ localStorage.setItem("auvyqoTheme",theme);
+ applyTheme(theme);
+});
+
+// MOBILE NAVIGATION
+$("menuBtn").addEventListener("click",()=>{
+ $("sidebar").classList.toggle("open");
+});
+
+document.querySelector(".main").addEventListener("click",event=>{
+ if(window.innerWidth<=760&&
+ $("sidebar").classList.contains("open")&&
+ !event.target.closest("#menuBtn")){
+  $("sidebar").classList.remove("open");
+ }
+});
+
+// PROFILE EDITING
+$("profileLink").addEventListener("click",event=>{
+ event.preventDefault();
+ location.href="onboarding.html";
+});
+
+// Update name if the profile is edited in another tab.
+window.addEventListener("storage",event=>{
+ if(event.key==="auvyqoProfile")loadUserProfile();
+});
+
+render();
+setInterval(render,60000);
+</script>
+</body>
+</html>

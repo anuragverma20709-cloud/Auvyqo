@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#090b16">
+<link rel="apple-touch-icon" href="./icons/auvyqo-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1020">
+<title>Set up your space | Auvyqo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#f5f6fc;
+--surface:#fff;
+--surface2:#f0f1fa;
+--text:#17192b;
+--muted:#7b8095;
+--line:rgba(34,39,75,.11);
+--primary:#765cf0;
+--shadow:0 25px 80px rgba(32,34,78,.12);
+}
+[data-theme="dark"]{
+--bg:#0b0e1c;
+--surface:#14192b;
+--surface2:#1a2035;
+--text:#f4f5ff;
+--muted:#a0a7bf;
+--line:rgba(220,225,255,.10);
+--primary:#a18aff;
+--shadow:0 25px 80px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+min-height:100vh;
+background:
+radial-gradient(ellipse at 15% 15%,rgba(111,85,235,.10),transparent 35%),
+radial-gradient(ellipse at 90% 85%,rgba(53,190,205,.07),transparent 30%),
+var(--bg);
+color:var(--text);
+font-family:'DM Sans',sans-serif;
+transition:background .3s,color .3s;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.page{min-height:100vh;display:flex;flex-direction:column}
+.topbar{
+width:min(1120px,calc(100% - 48px));
+height:76px;margin:auto;
+display:flex;align-items:center;justify-content:space-between;
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text)}
+.brand-icon{
+width:39px;height:39px;display:grid;place-items:center;
+border:1.5px solid var(--primary);border-radius:13px;
+color:var(--primary);font:800 21px Manrope;
+}
+.brand-name{font:800 22px Manrope;letter-spacing:-1.1px}
+.brand-name span{
+background:linear-gradient(100deg,#a18aff,#65d9e0);
+background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.theme-btn{
+width:42px;height:42px;border:1px solid var(--line);
+border-radius:14px;background:var(--surface);color:var(--text);font-size:18px;
+}
+main{flex:1;display:grid;place-items:center;padding:20px 24px 30px}
+.layout{
+width:min(1020px,100%);min-height:590px;
+display:grid;grid-template-columns:.88fr 1.12fr;
+border:1px solid var(--line);border-radius:27px;
+overflow:hidden;background:var(--surface);box-shadow:var(--shadow);
+animation:appear .65s ease both;
+}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.intro{
+position:relative;overflow:hidden;padding:42px 39px 34px;
+display:flex;flex-direction:column;justify-content:space-between;color:white;
+background:
+radial-gradient(circle at 15% 10%,rgba(170,132,255,.30),transparent 38%),
+radial-gradient(circle at 100% 90%,rgba(49,199,207,.20),transparent 38%),
+linear-gradient(145deg,#211b4c,#252c55 55%,#153b50);
+}
+.intro:after{
+content:"";position:absolute;width:280px;height:280px;
+border:1px solid rgba(255,255,255,.07);border-radius:50%;
+right:-145px;top:35%;
+box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.018);
+pointer-events:none;
+}
+.intro-top,.intro-content,.intro-bottom{position:relative;z-index:1}
+.intro-label{
+display:inline-flex;align-items:center;gap:8px;
+font-size:9px;font-weight:800;letter-spacing:2px;color:#c4baff;
+}
+.intro-label:before{content:"";width:20px;height:2px;background:#8de3e3}
+.intro-content{margin:auto 0;padding:45px 0}
+.intro h1{max-width:390px;font:800 clamp(34px,4vw,46px)/1.16 Manrope;letter-spacing:-2px;margin-bottom:20px}
+.intro h1 span{color:#a9a0ff}
+.intro-description{max-width:320px;color:#c7c9e5;font-size:13px;line-height:1.9}
+.visual{
+width:125px;height:125px;margin-top:34px;position:relative;
+display:grid;place-items:center;border:1px solid rgba(255,255,255,.24);
+border-radius:50%;animation:float 5s ease-in-out infinite;
+}
+.visual:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.17);border-radius:50%}
+.visual:after{
+content:"";position:absolute;top:12px;right:13px;width:9px;height:9px;
+border-radius:50%;background:#65dedc;box-shadow:0 0 18px #65dedc;
+}
+.visual span{font:800 49px Manrope;letter-spacing:-5px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.intro-bottom{display:flex;align-items:center;gap:10px;color:#c5c9e5;font-size:10px;line-height:1.7}
+.intro-bottom-icon{
+width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+background:rgba(255,255,255,.10);color:#a9e8e8;font-size:14px;
+}
+.form-side{padding:45px 48px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.step-label{display:inline-block;color:var(--primary);font-size:9px;font-weight:800;letter-spacing:1.8px}
+.form-side h2{font:800 31px/1.25 Manrope;letter-spacing:-1.3px;margin:12px 0 9px}
+.subtitle{color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:27px;max-width:390px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px 14px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:11px;font-weight:700;margin-bottom:8px}
+input,select{
+width:100%;height:49px;padding:0 14px;border:1px solid var(--line);
+border-radius:12px;outline:none;background:var(--bg);color:var(--text);
+font-size:12px;transition:.2s;
+}
+input::placeholder{color:var(--muted)}
+input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(125,104,237,.12)}
+select{cursor:pointer}
+select option{background:var(--surface);color:var(--text)}
+.submit-btn{
+width:100%;min-height:51px;margin-top:24px;border:0;border-radius:13px;
+background:linear-gradient(110deg,#7256ec,#9976ff);color:white;
+font-size:12px;font-weight:800;box-shadow:0 10px 25px rgba(113,89,237,.20);
+transition:.25s;
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(113,89,237,.30)}
+.submit-btn span{margin-left:5px}
+.privacy{
+margin-top:15px;display:flex;justify-content:center;align-items:center;gap:7px;
+color:var(--muted);font-size:10px;line-height:1.6;text-align:center;
+}
+.privacy:before{content:"◈";color:var(--primary)}
+.welcome{display:none;width:100%;text-align:center;padding:8px 0}
+.welcome-icon{
+width:72px;height:72px;margin:0 auto 20px;display:grid;place-items:center;
+border-radius:23px;color:white;font-size:32px;
+background:linear-gradient(135deg,#8064f2,#51cbd4);
+box-shadow:0 12px 30px rgba(105,100,235,.22);
+}
+.welcome h2{font:800 29px/1.3 Manrope;letter-spacing:-1.2px;margin:12px 0 9px;overflow-wrap:anywhere}
+.welcome-description{max-width:340px;margin:0 auto 22px;color:var(--muted);font-size:12px;line-height:1.8}
+.profile-summary{
+text-align:left;border:1px solid var(--line);background:var(--bg);
+border-radius:15px;padding:12px 18px;margin:20px 0;
+}
+.profile-summary div{
+display:flex;align-items:center;justify-content:space-between;gap:14px;
+padding:12px 0;border-bottom:1px solid var(--line);font-size:11px;
+}
+.profile-summary div:last-child{border:0}
+.profile-summary span{color:var(--muted)}
+.profile-summary strong{text-align:right;overflow-wrap:anywhere}
+.secondary-btn{
+display:block;margin:12px auto 0;padding:12px 19px;
+border:1px solid var(--line);border-radius:11px;
+background:transparent;color:var(--muted);font-size:11px;font-weight:700;
+}
+.secondary-btn:hover{border-color:var(--primary);color:var(--primary)}
+.footer{padding:13px 20px 18px;color:var(--muted);text-align:center;font-size:10px}
+@media(max-width:800px){
+main{padding:15px 20px 25px}
+.layout{grid-template-columns:1fr;max-width:570px}
+.intro{padding:27px 30px;min-height:280px}
+.intro-content{padding:28px 0 20px}
+.intro h1{font-size:35px;max-width:420px}
+.visual{display:none}
+.intro-bottom{margin-top:12px}
+.form-side{padding:35px 35px 40px}
+}
+@media(max-width:480px){
+.topbar{width:calc(100% - 32px);height:66px}
+.brand-name{font-size:20px}
+main{padding:12px 12px 22px}
+.layout{border-radius:21px}
+.intro{padding:24px 22px;min-height:255px}
+.intro h1{font-size:32px;letter-spacing:-1.5px}
+.intro-description{font-size:12px}
+.form-side{padding:30px 22px 32px}
+.form-side h2{font-size:27px}
+.form-grid{grid-template-columns:1fr;gap:15px}
+.field.full{grid-column:auto}
+.welcome h2{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Auvyqo is ready to install!"))
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
+</script>
+<body>
+<div class="page">
+
+<header class="topbar">
+<a class="brand" href="index.html" aria-label="Auvyqo homepage">
+<div class="brand-icon">A.</div>
+<div class="brand-name">Auvy<span>qo</span></div>
+</a>
+<button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀</button>
+</header>
+
+<main>
+<div class="layout">
+
+<aside class="intro">
+<div class="intro-top">
+<span class="intro-label">YOUR NEXT CHAPTER STARTS HERE</span>
+</div>
+
+<div class="intro-content">
+<h1>Make your academic world <span>your own.</span></h1>
+<p class="intro-description">
+A more organised space for your studies,
+your goals and everything you want to achieve.
+</p>
+<div class="visual"><span>A.</span></div>
+</div>
+
+<div class="intro-bottom">
+<div class="intro-bottom-icon">✦</div>
+<div>Your Personal Academic Universe.<br>Think. Organise. Grow.</div>
+</div>
+</aside>
+
+<section class="form-side">
+
+<div id="formView">
+<span class="step-label">LET'S GET TO KNOW YOU</span>
+<h2>Create your space.</h2>
+<p class="subtitle">
+Just a few details to make Auvyqo feel like your own.
+You can update these details later.
+</p>
+
+<form id="profileForm">
+<div class="form-grid">
+
+<div class="field">
+<label for="firstName">First name</label>
+<input id="firstName" type="text" placeholder="Your first name" maxlength="40" autocomplete="given-name" required>
+</div>
+
+<div class="field">
+<label for="lastName">Surname</label>
+<input id="lastName" type="text" placeholder="Your surname" maxlength="40" autocomplete="family-name" required>
+</div>
+
+<div class="field full">
+<label for="studentClass">Your class</label>
+<select id="studentClass" required>
+<option value="">Select your class</option>
+<option value="6">Class 6</option>
+<option value="7">Class 7</option>
+<option value="8">Class 8</option>
+<option value="9">Class 9</option>
+<option value="10">Class 10</option>
+<option value="11">Class 11</option>
+<option value="12">Class 12</option>
+</select>
+</div>
+
+<div class="field full">
+<label for="board">Your education board</label>
+<select id="board" required>
+<option value="">Choose your board</option>
+<option value="CBSE">CBSE</option>
+<option value="ICSE">ICSE</option>
+<option value="State Board">State Board</option>
+<option value="Other">Other</option>
+</select>
+</div>
+
+</div>
+
+<button class="submit-btn" type="submit">Create my space <span>→</span></button>
+<p class="privacy">Your profile is saved locally on this device. No email or password is required.</p>
+</form>
+</div>
+
+<div class="welcome" id="welcomeView">
+<div class="welcome-icon">✦</div>
+<span class="step-label">YOUR SPACE IS READY</span>
+<h2 id="welcomeTitle">Welcome back!</h2>
+<p class="welcome-description">
+Your profile is saved on this device.
+Continue to your academic space.
+</p>
+
+<div class="profile-summary">
+<div><span>Name</span><strong id="summaryName"></strong></div>
+<div><span>Class</span><strong id="summaryClass"></strong></div>
+<div><span>Board</span><strong id="summaryBoard"></strong></div>
+</div>
+
+<button class="submit-btn" id="continueBtn">Continue to dashboard →</button>
+<button class="secondary-btn" id="editBtn">Edit my profile</button>
+</div>
+
+</section>
+</div>
+</main>
+
+<footer class="footer">© 2027 Auvyqo. Your Personal Academic Universe.</footer>
+</div>
+
+<script>
+const PROFILE_KEY = 'auvyqoProfile';
+const THEME_KEY = 'auvyqoTheme';
+
+const themeButton = document.getElementById('themeToggle');
+const form = document.getElementById('profileForm');
+const formView = document.getElementById('formView');
+const welcomeView = document.getElementById('welcomeView');
+
+function updateTheme(){
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  themeButton.textContent = dark ? '☀' : '☾';
+  document.querySelector('meta[name="theme-color"]').setAttribute(
+    'content', dark ? '#0b0e1c' : '#f5f6fc'
+  );
+}
+
+function loadTheme(){
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  document.documentElement.setAttribute(
+    'data-theme',
+    savedTheme === 'light' ? 'light' : 'dark'
+  );
+  updateTheme();
+}
+
+themeButton.addEventListener('click',()=>{
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem(THEME_KEY,next);
+  updateTheme();
+});
+
+function getProfile(){
+  try{
+    const saved = localStorage.getItem(PROFILE_KEY);
+    return saved ? JSON.parse(saved) : null;
+  }catch(error){
+    console.error('Profile loading error:',error);
+    return null;
+  }
+}
+
+function showWelcome(profile){
+  formView.style.display = 'none';
+  welcomeView.style.display = 'block';
+
+  document.getElementById('welcomeTitle').textContent =
+    `Welcome back, ${profile.firstName}!`;
+
+  document.getElementById('summaryName').textContent =
+    `${profile.firstName} ${profile.lastName}`;
+
+  document.getElementById('summaryClass').textContent =
+    `Class ${profile.studentClass}`;
+
+  document.getElementById('summaryBoard').textContent =
+    profile.board;
+}
+
+function showForm(profile){
+  welcomeView.style.display = 'none';
+  formView.style.display = 'block';
+
+  if(profile){
+    document.getElementById('firstName').value = profile.firstName || '';
+    document.getElementById('lastName').value = profile.lastName || '';
+    document.getElementById('studentClass').value = profile.studentClass || '';
+    document.getElementById('board').value = profile.board || '';
+  }
+}
+
+function loadProfile(){
+  const profile = getProfile();
+
+  if(
+    profile &&
+    profile.firstName &&
+    profile.lastName &&
+    profile.studentClass &&
+    profile.board
+  ){
+    showWelcome(profile);
+  }
+}
+
+form.addEventListener('submit',(event)=>{
+  event.preventDefault();
+
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const studentClass = document.getElementById('studentClass').value;
+  const board = document.getElementById('board').value;
+
+  if(!firstName || !lastName || !studentClass || !board){
+    alert('Please complete all the required fields.');
+    return;
+  }
+
+  const oldProfile = getProfile() || {};
+
+  const profile = {
+    ...oldProfile,
+    firstName,
+    lastName,
+    fullName: `${firstName} ${lastName}`,
+    studentClass,
+    board,
+    createdAt: oldProfile.createdAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString()
+  };
+
+  try{
+    localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));
+    showWelcome(profile);
+  }catch(error){
+    alert('Your profile could not be saved. Please check your browser storage settings.');
+  }
+});
+
+document.getElementById('editBtn').addEventListener('click',()=>{
+  showForm(getProfile());
+});
+
+document.getElementById('continueBtn').addEventListener('click',()=>{
+  window.location.href = 'dashboard.html';
+});
+
+loadTheme();
+loadProfile();
+</script>
+
+</body>
+</html>

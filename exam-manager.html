@@ -1,0 +1,1989 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#090b16">
+<link rel="apple-touch-icon" href="./icons/auvyqo-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>Exam Manager | Auvyqo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#080b18;--panel:#11182a;--panel2:#151e33;
+  --line:rgba(160,175,220,.13);--text:#f2f4ff;
+  --muted:#929bb5;--purple:#8968ff;--blue:#43a9f5;
+  --cyan:#52d5df;--green:#4bd5a0;--red:#ff7187;
+  --yellow:#ffc66e;--shadow:0 20px 60px rgba(0,0,0,.25)
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  transition:background .25s,color .25s
+}
+
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:
+  radial-gradient(ellipse at 75% 0%,rgba(103,76,220,.13),transparent 36%),
+  radial-gradient(ellipse at 5% 65%,rgba(38,142,205,.08),transparent 35%);
+  z-index:-1
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+
+.sidebar{
+  width:245px;flex-shrink:0;padding:27px 17px;
+  border-right:1px solid var(--line);
+  background:rgba(10,14,29,.8);
+  display:flex;flex-direction:column
+}
+
+.brand{
+  display:flex;align-items:center;gap:11px;padding:0 10px 35px;
+  font-family:Manrope,sans-serif;font-weight:800;
+  font-size:22px;letter-spacing:-1px
+}
+
+.brand-mark{
+  height:35px;width:35px;border-radius:12px;
+  background:linear-gradient(135deg,#8b62ff,#39b8e9);
+  display:grid;place-items:center;
+  box-shadow:0 5px 25px #7453e855;
+  flex-shrink:0
+}
+
+.brand-mark svg{width:27px;height:27px}
+
+.nav-label{
+  font-size:10px;color:#67718c;font-weight:800;
+  letter-spacing:1.5px;padding:0 12px;margin:17px 0 10px
+}
+
+.nav-link{
+  display:flex;align-items:center;gap:12px;text-decoration:none;
+  color:#929bb5;padding:12px;border-radius:11px;
+  font-size:13px;font-weight:600;margin:3px 0;transition:.2s
+}
+
+.nav-link:hover,.nav-link.active{
+  color:white;
+  background:linear-gradient(100deg,rgba(130,98,255,.19),rgba(60,165,230,.08))
+}
+
+.nav-link.active{border:1px solid rgba(142,111,255,.2)}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+
+.sidebar-bottom{
+  margin-top:auto;padding:17px 12px;
+  border:1px solid var(--line);border-radius:15px;background:#121a2b
+}
+
+.sidebar-bottom strong{font-size:12px;display:block;margin-bottom:5px}
+.sidebar-bottom p{font-size:11px;color:var(--muted);line-height:1.6}
+
+.main{
+  flex:1;min-width:0;padding:30px clamp(18px,4vw,55px) 35px;
+  max-width:1600px;margin:auto
+}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:30px
+}
+
+.breadcrumb{font-size:12px;color:var(--muted)}
+.breadcrumb span{color:#e5e9ff}
+
+.top-right{display:flex;align-items:center;gap:12px}
+
+.theme-toggle{
+  display:flex;align-items:center;gap:8px;
+  border:1px solid var(--line);background:var(--panel2);
+  color:var(--text);padding:9px 12px;border-radius:10px;
+  font-size:11px;font-weight:700;transition:.2s
+}
+
+.theme-toggle:hover{border-color:var(--purple);transform:translateY(-1px)}
+
+.avatar{
+  height:37px;width:37px;border-radius:50%;
+  background:linear-gradient(135deg,#8968ff,#35b5db);
+  display:grid;place-items:center;font-weight:800;font-size:13px;
+  flex-shrink:0
+}
+
+.profile-name{font-size:12px;font-weight:700}
+.profile-sub{font-size:10px;color:var(--muted);margin-top:3px}
+
+/* PREMIUM WELCOME CARD */
+
+.welcome-card{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  padding:30px 32px;
+  margin-bottom:27px;
+  border:1px solid rgba(159,137,255,.25);
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 85% 15%,rgba(91,174,255,.22),transparent 38%),
+    radial-gradient(ellipse at 65% 100%,rgba(139,91,255,.25),transparent 45%),
+    linear-gradient(115deg,#17152f,#17213c 65%,#14283b);
+  box-shadow:0 20px 55px rgba(0,0,0,.18);
+}
+
+.welcome-content{position:relative;z-index:2}
+
+.welcome-card .eyebrow{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#b9a5ff;
+  font-weight:800;
+  margin-bottom:13px
+}
+
+.welcome-card h1{
+  font-family:Manrope,sans-serif;
+  font-size:clamp(27px,4vw,38px);
+  line-height:1.25;
+  letter-spacing:-1.5px;
+  color:#f2f4ff
+}
+
+.welcome-card h1 span{
+  background:linear-gradient(100deg,#b9a1ff,#69d8f5);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent
+}
+
+.welcome-card p{
+  color:#aab5d1;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:12px;
+  max-width:480px
+}
+
+.welcome-art{
+  width:155px;
+  height:155px;
+  flex-shrink:0;
+  position:relative;
+  display:grid;
+  place-items:center
+}
+
+.welcome-orbit{
+  position:absolute;
+  width:140px;
+  height:140px;
+  border:1px solid rgba(151,174,255,.28);
+  border-radius:50%;
+  transform:rotate(-25deg) scaleY(.72)
+}
+
+.welcome-orbit:before,
+.welcome-orbit:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(151,174,255,.18);
+  border-radius:50%
+}
+
+.welcome-orbit:before{inset:12px}
+.welcome-orbit:after{inset:25px}
+
+.welcome-symbol{
+  width:76px;
+  height:76px;
+  display:grid;
+  place-items:center;
+  border-radius:25px;
+  background:linear-gradient(135deg,#8b62ff,#39b8e9);
+  box-shadow:0 12px 40px rgba(107,91,255,.4);
+  color:white;
+  font-family:Manrope,sans-serif;
+  font-size:35px;
+  font-weight:800;
+  transform:rotate(-8deg)
+}
+
+.welcome-dot{
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#69f1e8;
+  box-shadow:0 0 18px #69f1e8;
+  top:17px;
+  right:18px
+}
+
+.primary-btn{
+  border:0;color:white;background:linear-gradient(110deg,#805cf5,#419ee9);
+  padding:13px 19px;border-radius:12px;font-weight:800;
+  font-size:12px;box-shadow:0 8px 25px #7255db33;
+  transition:.2s;white-space:nowrap
+}
+
+.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;margin-bottom:24px
+}
+
+.stat{
+  padding:19px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(145deg,rgba(24,33,55,.88),rgba(15,21,38,.9));
+  box-shadow:var(--shadow)
+}
+
+.stat-top{
+  display:flex;justify-content:space-between;align-items:center;
+  color:var(--muted);font-size:11px;font-weight:600
+}
+
+.stat-icon{
+  height:32px;width:32px;border-radius:10px;
+  background:#8065ff20;display:grid;place-items:center;font-size:16px
+}
+
+.stat-number{
+  font-family:Manrope,sans-serif;font-size:28px;
+  font-weight:800;margin-top:13px
+}
+
+.stat-note{font-size:10px;color:var(--muted);margin-top:4px}
+
+.content-grid{
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);
+  gap:17px;align-items:start
+}
+
+.panel{
+  background:rgba(17,24,42,.88);border:1px solid var(--line);
+  border-radius:18px;padding:21px;box-shadow:var(--shadow)
+}
+
+.panel-heading{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin-bottom:18px
+}
+
+.panel-heading h2{
+  font-family:Manrope,sans-serif;font-size:15px;letter-spacing:-.3px
+}
+
+.panel-heading p{font-size:10px;color:var(--muted);margin-top:5px}
+
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+
+.filter,.view-btn{
+  border:1px solid var(--line);background:#11192b;color:var(--muted);
+  padding:8px 12px;border-radius:9px;font-size:10px;font-weight:700
+}
+
+.filter.active,.view-btn.active{
+  background:#8065ff22;border-color:#8065ff66;color:#c5b4ff
+}
+
+.exam-list{display:flex;flex-direction:column;gap:11px}
+
+.exam-card{
+  padding:15px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(21,30,51,.7);transition:.2s
+}
+
+.exam-card:hover{border-color:#8065ff55;transform:translateY(-1px)}
+
+.exam-top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px
+}
+
+.exam-title{font-size:13px;font-weight:800}
+.exam-subject{font-size:10px;color:var(--muted);margin-top:5px}
+.exam-date{font-size:10px;color:#a9b4d1;margin-top:11px}
+
+.countdown{
+  font-size:11px;font-weight:800;color:#c6b4ff;
+  background:#8065ff1c;padding:7px 9px;border-radius:8px;white-space:nowrap
+}
+
+.countdown.today{color:var(--yellow);background:#ffc66e18}
+.countdown.done{color:var(--green);background:#4bd5a018}
+.countdown.passed{color:var(--red);background:#ff718718}
+
+.priority{
+  display:inline-block;font-size:9px;font-weight:800;
+  padding:5px 8px;border-radius:7px;margin-top:10px
+}
+
+.priority.High{color:var(--red);background:#ff718718}
+.priority.Medium{color:var(--yellow);background:#ffc66e18}
+.priority.Low{color:var(--green);background:#4bd5a018}
+
+.progress-head{
+  display:flex;justify-content:space-between;
+  font-size:10px;color:var(--muted);margin:15px 0 7px
+}
+
+.progress-track{
+  height:6px;background:#27314a;border-radius:20px;overflow:hidden
+}
+
+.progress-fill{
+  height:100%;background:linear-gradient(90deg,#8968ff,#43b6ed);
+  border-radius:20px;transition:width .3s
+}
+
+.card-actions{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+
+.small-btn{
+  border:1px solid var(--line);background:#19233a;color:#b9c4df;
+  padding:7px 10px;border-radius:8px;font-size:10px;font-weight:700
+}
+
+.small-btn:hover{border-color:#8968ff;color:white}
+.small-btn.complete{color:var(--green)}
+.small-btn.delete{color:#ff8496}
+
+.empty{
+  padding:35px 15px;text-align:center;color:var(--muted);
+  font-size:12px;line-height:1.8
+}
+
+.empty-icon{font-size:30px;margin-bottom:10px}
+
+.side-stack{display:flex;flex-direction:column;gap:17px}
+
+.highlight{
+  background:linear-gradient(145deg,rgba(117,83,222,.17),rgba(24,40,65,.7));
+  border-color:#9275f533
+}
+
+.highlight h2{font-size:14px}
+
+.big-count{
+  font-family:Manrope,sans-serif;font-size:34px;
+  font-weight:800;margin:15px 0 4px
+}
+
+.highlight p{font-size:11px;color:var(--muted);line-height:1.6}
+.insight{font-size:11px;color:#b8c3dc;line-height:1.8}
+.insight b{color:#c4aaff}
+
+.section-gap{margin-top:18px}
+
+.calendar-tools{display:flex;align-items:center;gap:8px}
+
+.calendar-month{
+  font-size:12px;font-weight:800;color:#dce3ff;
+  min-width:115px;text-align:center
+}
+
+.calendar-grid{
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px
+}
+
+.calendar-day-name{
+  text-align:center;color:#78839e;
+  font-size:9px;font-weight:800;padding:7px 0
+}
+
+.calendar-cell{
+  min-height:64px;border:1px solid var(--line);
+  border-radius:9px;padding:7px 5px;background:#11192b;
+  position:relative
+}
+
+.calendar-cell.muted-day{opacity:.35}
+.calendar-cell.today-cell{border-color:#8968ff;background:#8065ff18}
+.calendar-number{font-size:10px;color:#dce3ff;font-weight:700}
+
+.calendar-dot{
+  height:5px;width:5px;border-radius:50%;
+  display:inline-block;margin:4px 2px 0 0;background:var(--purple)
+}
+
+.calendar-dot.high{background:var(--red)}
+.calendar-dot.medium{background:var(--yellow)}
+.calendar-dot.low{background:var(--green)}
+.calendar-more{font-size:8px;color:var(--cyan);margin-top:3px}
+
+.alert-list{display:flex;flex-direction:column;gap:9px}
+
+.alert-item{
+  display:flex;align-items:flex-start;gap:10px;padding:11px;
+  border:1px solid var(--line);border-radius:11px;background:#151e33
+}
+
+.alert-mark{
+  height:28px;width:28px;flex-shrink:0;border-radius:9px;
+  background:#8968ff20;display:grid;place-items:center
+}
+
+.alert-item strong{font-size:11px;display:block}
+.alert-item p{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
+
+.subject-progress-list{display:flex;flex-direction:column;gap:14px}
+
+.subject-progress-row{display:flex;flex-direction:column;gap:7px}
+
+.subject-progress-top{
+  display:flex;justify-content:space-between;gap:10px;font-size:10px
+}
+
+.subject-progress-top span{color:#dce3ff;font-weight:700}
+.subject-progress-top b{color:#bcaaff}
+
+.readiness{display:flex;align-items:center;gap:14px}
+
+.readiness-ring{
+  height:76px;width:76px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--green) 0deg,var(--green) var(--readiness-angle,0deg),#27314a var(--readiness-angle,0deg));
+  flex-shrink:0;position:relative
+}
+
+.readiness-ring:before{
+  content:"";position:absolute;inset:7px;
+  border-radius:50%;background:#11182a
+}
+
+.readiness-ring strong{
+  position:relative;font-family:Manrope;font-size:17px
+}
+
+.readiness-info strong{font-size:12px;display:block}
+
+.readiness-info p{
+  font-size:10px;color:var(--muted);line-height:1.6;margin-top:5px
+}
+
+.revision-list{display:flex;flex-direction:column;gap:8px}
+
+.revision-row{
+  display:flex;align-items:center;gap:9px;padding:10px;
+  border:1px solid var(--line);border-radius:10px;background:#151e33
+}
+
+.revision-row input{accent-color:#8968ff;width:15px;height:15px}
+.revision-row span{font-size:11px;color:#dce3ff;flex:1}
+
+.revision-row.done span{text-decoration:line-through;color:#7f8ba7}
+
+.revision-delete{
+  border:0;background:transparent;color:#ff8496;font-size:15px;padding:2px 5px
+}
+
+.revision-add{display:flex;gap:7px;margin-top:12px}
+
+.revision-add input{
+  flex:1;min-width:0;background:#0f1628;border:1px solid var(--line);
+  color:white;padding:10px;border-radius:9px;font-size:11px;outline:none
+}
+
+.revision-add input:focus{border-color:#9273ff}
+
+.mini-label{
+  font-size:9px;color:var(--muted);font-weight:800;
+  letter-spacing:1px;margin-bottom:8px
+}
+
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(2,5,14,.76);
+  backdrop-filter:blur(9px);display:none;align-items:center;
+  justify-content:center;padding:18px;z-index:10
+}
+
+.modal-backdrop.show{display:flex}
+
+.modal{
+  width:min(100%,520px);max-height:90vh;overflow-y:auto;
+  background:#141d31;border:1px solid rgba(170,180,225,.2);
+  border-radius:21px;padding:25px;box-shadow:0 30px 100px #0009;
+  animation:pop .22s ease
+}
+
+@keyframes pop{
+  from{opacity:0;transform:translateY(8px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+
+.modal-head{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:22px
+}
+
+.modal-head h2{font-family:Manrope,sans-serif;font-size:20px}
+.close{border:0;background:transparent;color:#a4aec5;font-size:23px}
+
+.field{margin-bottom:15px}
+
+.field label{
+  display:block;color:#b3bdd5;font-size:11px;
+  font-weight:700;margin-bottom:8px
+}
+
+.field input,.field select,.field textarea{
+  width:100%;background:#0f1628;border:1px solid var(--line);
+  color:white;padding:13px;border-radius:11px;outline:none;font-size:12px
+}
+
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:#9273ff;box-shadow:0 0 0 3px #8968ff18
+}
+
+.field select option{background:#10182a}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:21px}
+
+.secondary-btn{
+  border:1px solid var(--line);background:transparent;color:#c3cbe0;
+  padding:12px 16px;border-radius:11px;font-size:11px;font-weight:700
+}
+
+.toast{
+  position:fixed;bottom:22px;right:22px;background:#19263b;
+  border:1px solid #4bd5a055;color:#dffff3;padding:13px 17px;
+  border-radius:12px;font-size:12px;box-shadow:var(--shadow);
+  opacity:0;transform:translateY(10px);transition:.25s;
+  pointer-events:none;z-index:20
+}
+
+.toast.show{opacity:1;transform:none}
+
+/* LIGHT THEME */
+
+body[data-theme="light"]{
+  --bg:#f3f5fc;
+  --panel:#ffffff;
+  --panel2:#edf0fa;
+  --line:rgba(62,76,120,.15);
+  --text:#202842;
+  --muted:#68738e;
+  --shadow:0 15px 40px rgba(40,55,100,.08);
+  background:var(--bg)
+}
+
+body[data-theme="light"]:before{
+  background:
+  radial-gradient(ellipse at 75% 0%,rgba(103,76,220,.09),transparent 36%),
+  radial-gradient(ellipse at 5% 65%,rgba(38,142,205,.07),transparent 35%)
+}
+
+body[data-theme="light"] .sidebar{background:rgba(255,255,255,.88)}
+body[data-theme="light"] .nav-label{color:#8992aa}
+
+body[data-theme="light"] .nav-link{color:#68738e}
+
+body[data-theme="light"] .nav-link:hover,
+body[data-theme="light"] .nav-link.active{
+  color:#5140a8;
+  background:linear-gradient(100deg,rgba(130,98,255,.12),rgba(60,165,230,.07))
+}
+
+body[data-theme="light"] .sidebar-bottom,
+body[data-theme="light"] .stat,
+body[data-theme="light"] .panel{background:#fff}
+
+body[data-theme="light"] .stat{
+  background:linear-gradient(145deg,#fff,#f8f9ff)
+}
+
+body[data-theme="light"] .exam-card,
+body[data-theme="light"] .revision-row,
+body[data-theme="light"] .alert-item{background:#f7f8fd}
+
+body[data-theme="light"] .filter,
+body[data-theme="light"] .view-btn,
+body[data-theme="light"] .small-btn{
+  background:#f0f2fa;color:#59647e
+}
+
+body[data-theme="light"] .filter.active,
+body[data-theme="light"] .view-btn.active{
+  background:#8065ff19;color:#694ed0
+}
+
+body[data-theme="light"] .exam-date,
+body[data-theme="light"] .calendar-month,
+body[data-theme="light"] .calendar-number,
+body[data-theme="light"] .subject-progress-top span,
+body[data-theme="light"] .revision-row span{color:#39435d}
+
+body[data-theme="light"] .progress-track{background:#e4e8f3}
+
+body[data-theme="light"] .calendar-cell{background:#f7f8fd}
+
+body[data-theme="light"] .calendar-cell.today-cell{background:#eeeaff}
+
+body[data-theme="light"] .highlight{
+  background:linear-gradient(145deg,#f0ebff,#edf5ff)
+}
+
+body[data-theme="light"] .insight{color:#59647e}
+
+body[data-theme="light"] .insight b{color:#694ed0}
+
+body[data-theme="light"] .readiness-ring:before{background:#fff}
+
+body[data-theme="light"] .readiness-ring{
+  background:conic-gradient(var(--green) 0deg,var(--green) var(--readiness-angle,0deg),#e4e8f3 var(--readiness-angle,0deg))
+}
+
+body[data-theme="light"] .revision-add input,
+body[data-theme="light"] .field input,
+body[data-theme="light"] .field select,
+body[data-theme="light"] .field textarea{
+  background:#f7f8fd;color:#202842
+}
+
+body[data-theme="light"] .field label{color:#59647e}
+
+body[data-theme="light"] .field select option{
+  background:#fff;color:#202842
+}
+
+body[data-theme="light"] .modal{
+  background:#fff;border-color:#dce1ef
+}
+
+body[data-theme="light"] .modal-head h2{color:#202842}
+body[data-theme="light"] .secondary-btn{color:#59647e}
+body[data-theme="light"] .close{color:#68738e}
+
+body[data-theme="light"] .toast{
+  background:#fff;color:#26334d;border-color:#b8e8d5
+}
+
+body[data-theme="light"] .theme-toggle{
+  background:#fff;color:#26334d
+}
+
+body[data-theme="light"] .welcome-card{
+  background:
+    radial-gradient(ellipse at 85% 15%,rgba(91,174,255,.2),transparent 38%),
+    radial-gradient(ellipse at 65% 100%,rgba(139,91,255,.16),transparent 45%),
+    linear-gradient(115deg,#eeeaff,#e9f2ff 65%,#e5f7fb);
+  border-color:rgba(130,98,255,.2)
+}
+
+body[data-theme="light"] .welcome-card h1{color:#202842}
+body[data-theme="light"] .welcome-card p{color:#65708c}
+
+@media(max-width:950px){
+  .sidebar{width:205px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .content-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:650px){
+  .sidebar{display:none}
+  .main{padding:20px 15px}
+  .welcome-card{
+    padding:23px 20px;
+    min-height:210px
+  }
+  .welcome-art{
+    position:absolute;
+    right:-35px;
+    bottom:-35px;
+    opacity:.22;
+    transform:scale(.85)
+  }
+  .welcome-content{max-width:100%}
+  .topbar{margin-bottom:27px}
+  .top-right{gap:8px}
+  .stats{gap:9px}
+  .stat{padding:14px}
+  .stat-number{font-size:24px}
+  .panel{padding:16px}
+  .form-row{grid-template-columns:1fr}
+
+  /* Profile name visible on mobile */
+  .profile-name{
+    display:block;
+    font-size:10px;
+    max-width:100px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap
+  }
+
+  .profile-sub{font-size:9px}
+  .avatar{height:34px;width:34px}
+  .calendar-cell{min-height:48px;padding:5px 3px}
+  .calendar-number{font-size:9px}
+  .calendar-grid{gap:3px}
+  .theme-toggle{padding:8px 9px;font-size:10px}
+}
+
+@media(max-width:380px){
+  .profile-name{max-width:75px}
+  .profile-sub{display:none}
+  .top-right{gap:6px}
+  .theme-toggle{gap:5px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Auvyqo is ready to install!"))
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
+</script>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark" aria-label="Auvyqo logo">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M8 29.5 17.2 9.8c1.1-2.3 4.4-2.3 5.5 0l9.2 19.7h-6.1l-5.9-13.1-5.9 13.1H8Z" fill="white"/>
+        <path d="M17.1 24.1h9.8l2.1 4.5H15z" fill="#b8f5ff"/>
+        <circle cx="31.5" cy="9" r="3.1" fill="#69f1e8"/>
+      </svg>
+    </div>
+    Auvyqo
+  </div>
+
+  <div class="nav-label">WORKSPACE</div>
+  <a class="nav-link" href="dashboard.html"><span class="nav-icon">⌂</span>Dashboard</a>
+  <a class="nav-link" href="academic-tracker.html"><span class="nav-icon">◫</span>Academic Tracker</a>
+  <a class="nav-link" href="smart-planner.html"><span class="nav-icon">◷</span>Smart Planner</a>
+
+  <div class="nav-label">YOUR SPACE</div>
+  <a class="nav-link active" href="exam-manager.html"><span class="nav-icon">▣</span>Exam Manager</a>
+  <a class="nav-link" href="auvy-assistant.html"><span class="nav-icon">✦</span>Auvy Assistant</a>
+
+  <div class="sidebar-bottom">
+    <strong>✦ Stay prepared.</strong>
+    <p>Small steps today can make your exam day feel more organised.</p>
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div class="breadcrumb">Workspace&nbsp; / &nbsp;<span>Exam Manager</span></div>
+
+  <div class="top-right">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+      <span id="themeIcon">☀</span>
+      <span id="themeText">Light mode</span>
+    </button>
+
+    <div>
+      <div class="profile-name" id="profileName">Student</div>
+      <div class="profile-sub">Your academic space</div>
+    </div>
+
+    <div class="avatar" id="avatar">A</div>
+  </div>
+</header>
+
+<section class="welcome-card">
+  <div class="welcome-content">
+    <div class="eyebrow">YOUR PERSONAL ACADEMIC UNIVERSE</div>
+
+    <h1>
+      Hello, <span id="welcomeName">Student.</span><br>
+      Your next chapter starts here.
+    </h1>
+
+    <p>
+      A space to organise your exams, track your preparation
+      and move towards your academic goals.
+    </p>
+
+    <div style="margin-top:20px">
+      <button class="primary-btn" id="openAdd">＋ Add New Exam</button>
+    </div>
+  </div>
+
+  <div class="welcome-art" aria-hidden="true">
+    <div class="welcome-orbit"></div>
+    <div class="welcome-symbol">A.</div>
+    <div class="welcome-dot"></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <div class="stat-top">Total Exams <span class="stat-icon">▣</span></div>
+    <div class="stat-number" id="totalStat">0</div>
+    <div class="stat-note">All exams in your manager</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-top">Upcoming <span class="stat-icon">◷</span></div>
+    <div class="stat-number" id="upcomingStat">0</div>
+    <div class="stat-note">Exams scheduled ahead</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-top">Completed <span class="stat-icon">✓</span></div>
+    <div class="stat-number" id="completedStat">0</div>
+    <div class="stat-note">Exams marked as completed</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-top">Preparation <span class="stat-icon">↗</span></div>
+    <div class="stat-number" id="prepStat">0%</div>
+    <div class="stat-note">Average syllabus progress</div>
+  </div>
+</section>
+
+<div class="content-grid">
+
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Your Exam Schedule</h2>
+      <p>Manage your upcoming and completed exams</p>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-filter="all">All Exams</button>
+    <button class="filter" data-filter="upcoming">Upcoming</button>
+    <button class="filter" data-filter="completed">Completed</button>
+  </div>
+
+  <div class="exam-list" id="examList"></div>
+</section>
+
+<div class="side-stack">
+
+<section class="panel highlight">
+  <div class="panel-heading">
+    <div>
+      <h2>Next Exam Countdown</h2>
+      <p>Your nearest scheduled exam</p>
+    </div>
+    <span>✦</span>
+  </div>
+  <div class="big-count" id="nextCountdown">—</div>
+  <p id="nextExamName">Add an exam to start your countdown.</p>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Preparation Overview</h2>
+      <p>Average progress across your exams</p>
+    </div>
+  </div>
+
+  <div class="progress-head">
+    <span>Overall syllabus progress</span>
+    <b id="prepLabel">0%</b>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="prepBar" style="width:0%"></div>
+  </div>
+
+  <div class="insight" id="insight" style="margin-top:17px">
+    ✧ Add your first exam to start building your preparation overview.
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Exam Readiness</h2>
+      <p>Your overall syllabus completion</p>
+    </div>
+    <span>◈</span>
+  </div>
+
+  <div class="readiness">
+    <div class="readiness-ring" id="readinessRing">
+      <strong id="readinessPercent">0%</strong>
+    </div>
+    <div class="readiness-info">
+      <strong id="readinessTitle">Getting started</strong>
+      <p id="readinessText">Add exams and track your preparation to see your readiness.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<section class="panel section-gap">
+  <div class="panel-heading">
+    <div>
+      <h2>Exam Calendar</h2>
+      <p>See all your scheduled exams in one place</p>
+    </div>
+
+    <div class="calendar-tools">
+      <button class="small-btn" id="prevMonth" aria-label="Previous month">←</button>
+      <span class="calendar-month" id="calendarMonth">Month Year</span>
+      <button class="small-btn" id="nextMonth" aria-label="Next month">→</button>
+    </div>
+  </div>
+
+  <div class="calendar-grid" id="calendarGrid"></div>
+
+  <div class="insight" style="margin-top:12px">
+    <span style="color:var(--red)">●</span> High priority
+    &nbsp;&nbsp;
+    <span style="color:var(--yellow)">●</span> Medium priority
+    &nbsp;&nbsp;
+    <span style="color:var(--green)">●</span> Low priority
+  </div>
+</section>
+
+<div class="content-grid section-gap">
+
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Upcoming Exam Alerts</h2>
+      <p>Keep an eye on your approaching exams</p>
+    </div>
+    <span>♧</span>
+  </div>
+  <div class="alert-list" id="alertList"></div>
+</section>
+
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Subject-wise Preparation</h2>
+      <p>Preparation progress for each subject</p>
+    </div>
+  </div>
+  <div class="subject-progress-list" id="subjectProgress"></div>
+</section>
+
+</div>
+
+<section class="panel section-gap">
+  <div class="panel-heading">
+    <div>
+      <h2>Quick Revision Checklist</h2>
+      <p>Keep important revision tasks in one place</p>
+    </div>
+    <span>✧</span>
+  </div>
+
+  <div class="revision-list" id="revisionList"></div>
+
+  <div class="revision-add">
+    <input id="revisionInput" type="text" maxlength="100"
+      placeholder="Add a revision topic or task...">
+    <button class="primary-btn" id="addRevision">＋ Add</button>
+  </div>
+
+  <div class="insight" id="revisionSummary" style="margin-top:12px">
+    Your revision checklist is ready.
+  </div>
+</section>
+
+<section class="panel section-gap">
+  <div class="panel-heading">
+    <div>
+      <h2>Quick Guide</h2>
+      <p>Make the most of your exam manager</p>
+    </div>
+  </div>
+
+  <div class="insight">
+    01 · Add your exam details.<br>
+    02 · Enter the number of syllabus topics.<br>
+    03 · Update completed topics as you prepare.<br>
+    04 · Use the calendar to see upcoming exams.<br>
+    05 · Keep your revision checklist updated.
+  </div>
+</section>
+
+<footer class="footer">
+  © 2027 Auvyqo · Your Personal Academic Universe
+</footer>
+
+</main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+<div class="modal">
+
+  <div class="modal-head">
+    <h2 id="modalTitle">Add a new exam</h2>
+    <button class="close" id="closeModal" aria-label="Close">×</button>
+  </div>
+
+  <form id="examForm">
+    <input type="hidden" id="editId">
+
+    <div class="field">
+      <label for="examName">Exam name</label>
+      <input id="examName" required maxlength="70"
+        placeholder="e.g. Mathematics Unit Test">
+    </div>
+
+    <div class="field">
+      <label for="subject">Subject</label>
+      <input id="subject" required maxlength="50"
+        placeholder="e.g. Mathematics">
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="examDate">Exam date</label>
+        <input id="examDate" type="date" required>
+      </div>
+
+      <div class="field">
+        <label for="priority">Priority</label>
+        <select id="priority">
+          <option>High</option>
+          <option selected>Medium</option>
+          <option>Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="totalTopics">Total syllabus topics</label>
+        <input id="totalTopics" type="number" min="1" max="500" value="10" required>
+      </div>
+
+      <div class="field">
+        <label for="doneTopics">Completed topics</label>
+        <input id="doneTopics" type="number" min="0" max="500" value="0" required>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+      <button type="submit" class="primary-btn" id="saveBtn">Save Exam</button>
+    </div>
+  </form>
+
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* =====================================
+   AUVYQO EXAM MANAGER
+===================================== */
+
+const STORAGE_KEY = "auvyqoExams";
+const REVISION_KEY = "auvyqoExamRevision";
+const THEME_KEY = "auvyqoTheme";
+const PROFILE_KEY = "auvyqoProfile";
+
+let exams = loadExams();
+let revisions = loadRevisions();
+let activeFilter = "all";
+
+const now = new Date();
+let calendarDate = new Date(now.getFullYear(),now.getMonth(),1);
+
+const $ = id => document.getElementById(id);
+
+/* =====================================
+   DARK / LIGHT THEME
+===================================== */
+
+function applyTheme(theme){
+  const selectedTheme = theme==="light" ? "light" : "dark";
+
+  document.body.dataset.theme = selectedTheme;
+
+  try{
+    localStorage.setItem(THEME_KEY,selectedTheme);
+  }catch(error){
+    console.warn("Theme preference could not be saved.",error);
+  }
+
+  $("themeIcon").textContent = selectedTheme==="light" ? "☾" : "☀";
+  $("themeText").textContent = selectedTheme==="light" ? "Dark mode" : "Light mode";
+
+  document.querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content",selectedTheme==="light"?"#f3f5fc":"#080b18");
+}
+
+let savedTheme = "dark";
+
+try{
+  savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+}catch(error){
+  console.warn("Theme preference could not be loaded.",error);
+}
+
+applyTheme(savedTheme);
+
+$("themeToggle").addEventListener("click",()=>{
+  const nextTheme =
+    document.body.dataset.theme==="dark" ? "light" : "dark";
+
+  applyTheme(nextTheme);
+});
+
+/* =====================================
+   STORAGE
+===================================== */
+
+function loadExams(){
+  try{
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+    return Array.isArray(data)?data:[];
+  }catch{
+    return [];
+  }
+}
+
+function save(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(exams));
+  }catch(error){
+    console.warn("Exams could not be saved.",error);
+    toast("Unable to save exams on this device.");
+  }
+}
+
+function loadRevisions(){
+  try{
+    const data = JSON.parse(localStorage.getItem(REVISION_KEY)||"[]");
+    return Array.isArray(data)?data:[];
+  }catch{
+    return [];
+  }
+}
+
+function saveRevisions(){
+  try{
+    localStorage.setItem(REVISION_KEY,JSON.stringify(revisions));
+  }catch(error){
+    console.warn("Revision tasks could not be saved.",error);
+    toast("Unable to save revision tasks.");
+  }
+}
+
+/* =====================================
+   HELPERS
+===================================== */
+
+function safeText(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function dateOnly(value){
+  if(!value)return null;
+  const d = new Date(value+"T00:00:00");
+  return isNaN(d.getTime())?null:d;
+}
+
+function dayDifference(value){
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  const d = dateOnly(value);
+  return d?Math.round((d-today)/86400000):null;
+}
+
+function formatDate(value){
+  const d = dateOnly(value);
+
+  return d?d.toLocaleDateString(undefined,{
+    day:"numeric",
+    month:"short",
+    year:"numeric"
+  }):"Date not set";
+}
+
+function progress(exam){
+  const total = Math.max(1,Number(exam.totalTopics)||1);
+  const done = Math.max(0,Number(exam.doneTopics)||0);
+  return Math.min(100,Math.round(done/total*100));
+}
+
+function toast(message){
+  const el = $("toast");
+  el.textContent = message;
+  el.classList.add("show");
+
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(()=>el.classList.remove("show"),2400);
+}
+
+/* =====================================
+   PROFILE — ONBOARDING SYNC
+===================================== */
+
+function loadProfile(){
+  let profile = null;
+
+  try{
+    profile = JSON.parse(
+      localStorage.getItem(PROFILE_KEY) || "null"
+    );
+  }catch(error){
+    console.warn("Profile could not be loaded.",error);
+  }
+
+  if(!profile || typeof profile !== "object") {
+    $("profileName").textContent = "Your Profile";
+    $("welcomeName").textContent = "Student.";
+    $("avatar").textContent = "A";
+    return;
+  }
+
+  const firstName = String(
+    profile.firstName ||
+    profile.first_name ||
+    profile.firstname ||
+    ""
+  ).trim();
+
+  const lastName = String(
+    profile.lastName ||
+    profile.last_name ||
+    profile.surname ||
+    ""
+  ).trim();
+
+  const savedFullName = String(
+    profile.fullName ||
+    profile.name ||
+    profile.displayName ||
+    ""
+  ).trim();
+
+  const fullName =
+    [firstName,lastName].filter(Boolean).join(" ") ||
+    savedFullName ||
+    "Student";
+
+  const greetingName =
+    firstName ||
+    fullName.split(/\s+/)[0] ||
+    "Student";
+
+  // Show full name in the top profile area
+  $("profileName").textContent = fullName;
+
+  // Show first name in the welcome heading
+  $("welcomeName").textContent = greetingName + ".";
+
+  // Show the first letter in the avatar
+  $("avatar").textContent =
+    greetingName.charAt(0).toUpperCase();
+}
+
+// Load profile when page opens
+loadProfile();
+
+// Update profile if onboarding changes in another tab
+window.addEventListener("storage",event=>{
+  if(event.key === PROFILE_KEY){
+    loadProfile();
+  }
+});
+
+/* =====================================
+   MAIN RENDER
+===================================== */
+
+function render(){
+  renderStats();
+  renderExams();
+  renderCountdown();
+  renderPreparation();
+  renderReadiness();
+  renderAlerts();
+  renderSubjectProgress();
+  renderCalendar();
+  renderRevision();
+}
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+function renderStats(){
+  const upcoming = exams.filter(e=>
+    !e.completed&&dayDifference(e.date)>=0
+  );
+
+  const completed = exams.filter(e=>e.completed);
+
+  const average = exams.length
+    ?Math.round(exams.reduce((sum,e)=>sum+progress(e),0)/exams.length)
+    :0;
+
+  $("totalStat").textContent = exams.length;
+  $("upcomingStat").textContent = upcoming.length;
+  $("completedStat").textContent = completed.length;
+  $("prepStat").textContent = average+"%";
+  $("prepLabel").textContent = average+"%";
+  $("prepBar").style.width = average+"%";
+}
+
+/* =====================================
+   EXAM LIST
+===================================== */
+
+function renderExams(){
+  let shown = [...exams];
+
+  if(activeFilter==="upcoming"){
+    shown = shown.filter(e=>
+      !e.completed&&dayDifference(e.date)>=0
+    );
+  }
+
+  if(activeFilter==="completed"){
+    shown = shown.filter(e=>e.completed);
+  }
+
+  shown.sort((a,b)=>{
+    if(a.completed!==b.completed)return a.completed?1:-1;
+    return (a.date||"").localeCompare(b.date||"");
+  });
+
+  const list = $("examList");
+
+  if(!shown.length){
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">✧</div>
+        <strong>No exams here yet</strong><br>
+        ${activeFilter==="all"
+          ?"Add your first exam to organise your schedule."
+          :"Your "+activeFilter+" exams will appear here."}
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = shown.map(e=>{
+    const days = dayDifference(e.date);
+
+    const count = e.completed
+      ?"Completed"
+      :days===null
+        ?"Date unavailable"
+        :days<0
+          ?"Date passed"
+          :days===0
+            ?"Today"
+            :days===1
+              ?"Tomorrow"
+              :days+" days left";
+
+    const countClass = e.completed
+      ?"done"
+      :days===0
+        ?"today"
+        :days<0
+          ?"passed"
+          :"";
+
+    const pct = progress(e);
+
+    return `
+      <article class="exam-card">
+        <div class="exam-top">
+          <div>
+            <div class="exam-title">${safeText(e.name)}</div>
+            <div class="exam-subject">
+              ${safeText(e.subject)} · ${formatDate(e.date)}
+            </div>
+          </div>
+          <div class="countdown ${countClass}">${count}</div>
+        </div>
+
+        <span class="priority ${safeText(e.priority)}">
+          ${safeText(e.priority)} priority
+        </span>
+
+        <div class="progress-head">
+          <span>Syllabus preparation · ${e.doneTopics}/${e.totalTopics} topics</span>
+          <b>${pct}%</b>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+
+        <div class="card-actions">
+          <button class="small-btn" data-action="edit" data-id="${safeText(e.id)}">Edit</button>
+          <button class="small-btn complete" data-action="complete" data-id="${safeText(e.id)}">
+            ${e.completed?"Reopen exam":"Mark completed"}
+          </button>
+          <button class="small-btn delete" data-action="delete" data-id="${safeText(e.id)}">Delete</button>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+/* =====================================
+   COUNTDOWN
+===================================== */
+
+function renderCountdown(){
+  const upcoming = exams.filter(e=>
+    !e.completed&&dayDifference(e.date)>=0
+  );
+
+  upcoming.sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+
+  const next = upcoming[0];
+
+  if(next){
+    const days = dayDifference(next.date);
+
+    $("nextCountdown").textContent =
+      days===0?"Today":days===1?"1 day":days+" days";
+
+    $("nextExamName").textContent =
+      next.name+" · "+formatDate(next.date);
+  }else{
+    $("nextCountdown").textContent = "—";
+    $("nextExamName").textContent =
+      exams.length
+        ?"No upcoming exams scheduled."
+        :"Add an exam to start your countdown.";
+  }
+}
+
+/* =====================================
+   PREPARATION OVERVIEW
+===================================== */
+
+function renderPreparation(){
+  const average = exams.length
+    ?Math.round(exams.reduce((sum,e)=>sum+progress(e),0)/exams.length)
+    :0;
+
+  $("insight").innerHTML = exams.length
+    ?`✧ You have <b>${exams.filter(e=>!e.completed&&dayDifference(e.date)>=0).length} upcoming exam(s)</b>. Your average syllabus progress is <b>${average}%</b>. Keep your topic progress updated as you study.`
+    :"✧ Add your first exam to start building your preparation overview.";
+}
+
+/* =====================================
+   EXAM READINESS
+===================================== */
+
+function renderReadiness(){
+  const average = exams.length
+    ?Math.round(exams.reduce((sum,e)=>sum+progress(e),0)/exams.length)
+    :0;
+
+  $("readinessPercent").textContent = average+"%";
+
+  $("readinessRing").style.setProperty(
+    "--readiness-angle",(average*3.6)+"deg"
+  );
+
+  let title = "Getting started";
+  let description = "Add exams and track your preparation to see your readiness.";
+
+  if(exams.length){
+    if(average>=90){
+      title = "Highly prepared";
+      description = "Your tracked syllabus progress is looking strong. Keep revising.";
+    }else if(average>=70){
+      title = "Making great progress";
+      description = "You're progressing well. Keep working through the remaining topics.";
+    }else if(average>=40){
+      title = "Building momentum";
+      description = "Your preparation is growing. Focus on the topics still pending.";
+    }else{
+      title = "Keep building";
+      description = "Start with a few topics and update your progress regularly.";
+    }
+  }
+
+  $("readinessTitle").textContent = title;
+  $("readinessText").textContent = description;
+}
+
+/* =====================================
+   UPCOMING ALERTS
+===================================== */
+
+function renderAlerts(){
+  const upcoming = exams
+    .filter(e=>!e.completed&&dayDifference(e.date)>=0)
+    .sort((a,b)=>a.date.localeCompare(b.date))
+    .slice(0,5);
+
+  const container = $("alertList");
+
+  if(!upcoming.length){
+    container.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">✧</div>
+        No upcoming exam alerts.<br>
+        Add an exam to see reminders here.
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = upcoming.map(e=>{
+    const days = dayDifference(e.date);
+
+    const heading = days===0
+      ?"Exam is today!"
+      :days===1
+        ?"Exam is tomorrow"
+        :"Exam in "+days+" days";
+
+    let description = e.subject+" · "+e.name;
+
+    description += days<=3
+      ?" · Review your remaining syllabus."
+      :" · Keep your preparation on track.";
+
+    return `
+      <div class="alert-item">
+        <div class="alert-mark">◷</div>
+        <div>
+          <strong>${heading}</strong>
+          <p>${safeText(description)}<br>${formatDate(e.date)}</p>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+/* =====================================
+   SUBJECT-WISE PREPARATION
+===================================== */
+
+function renderSubjectProgress(){
+  const groups = {};
+
+  exams.forEach(e=>{
+    const key = String(e.subject||"").trim().toLowerCase();
+
+    if(!groups[key]){
+      groups[key]={
+        name:e.subject,
+        total:0,
+        done:0
+      };
+    }
+
+    groups[key].total += Number(e.totalTopics)||0;
+    groups[key].done += Number(e.doneTopics)||0;
+  });
+
+  const subjects = Object.values(groups);
+  const container = $("subjectProgress");
+
+  if(!subjects.length){
+    container.innerHTML = `
+      <div class="empty">
+        Add exams to see subject-wise progress.
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = subjects.map(s=>{
+    const pct = s.total
+      ?Math.min(100,Math.round(s.done/s.total*100))
+      :0;
+
+    return `
+      <div class="subject-progress-row">
+        <div class="subject-progress-top">
+          <span>${safeText(s.name)}</span>
+          <b>${pct}%</b>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+        <div class="stat-note">${s.done} of ${s.total} topics completed</div>
+      </div>`;
+  }).join("");
+}
+
+/* =====================================
+   CALENDAR
+===================================== */
+
+function renderCalendar(){
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+
+  $("calendarMonth").textContent =
+    calendarDate.toLocaleDateString(undefined,{
+      month:"long",year:"numeric"
+    });
+
+  const firstDay = new Date(year,month,1).getDay();
+  const daysInMonth = new Date(year,month+1,0).getDate();
+  const previousMonthDays = new Date(year,month,0).getDate();
+
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  let html = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
+    .map(day=>`<div class="calendar-day-name">${day}</div>`)
+    .join("");
+
+  const totalCells = Math.ceil((firstDay+daysInMonth)/7)*7;
+
+  for(let i=0;i<totalCells;i++){
+    let day,cellDate,muted=false;
+
+    if(i<firstDay){
+      day = previousMonthDays-firstDay+i+1;
+      cellDate = new Date(year,month-1,day);
+      muted = true;
+    }else if(i>=firstDay+daysInMonth){
+      day = i-(firstDay+daysInMonth)+1;
+      cellDate = new Date(year,month+1,day);
+      muted = true;
+    }else{
+      day = i-firstDay+1;
+      cellDate = new Date(year,month,day);
+    }
+
+    const iso = [
+      cellDate.getFullYear(),
+      String(cellDate.getMonth()+1).padStart(2,"0"),
+      String(cellDate.getDate()).padStart(2,"0")
+    ].join("-");
+
+    const matching = exams.filter(e=>e.date===iso);
+    const isToday = cellDate.getTime()===today.getTime();
+
+    const dots = matching.slice(0,3).map(e=>
+      `<span class="calendar-dot ${safeText(e.priority).toLowerCase()}" title="${safeText(e.name)}"></span>`
+    ).join("");
+
+    const more = matching.length>3
+      ?`<div class="calendar-more">+${matching.length-3} more</div>`
+      :"";
+
+    html += `
+      <div class="calendar-cell ${muted?"muted-day":""} ${isToday?"today-cell":""}"
+        title="${matching.map(e=>safeText(e.name)).join(", ")}">
+        <div class="calendar-number">${day}</div>
+        ${dots}
+        ${more}
+      </div>`;
+  }
+
+  $("calendarGrid").innerHTML = html;
+}
+
+$("prevMonth").addEventListener("click",()=>{
+  calendarDate = new Date(
+    calendarDate.getFullYear(),
+    calendarDate.getMonth()-1,1
+  );
+  renderCalendar();
+});
+
+$("nextMonth").addEventListener("click",()=>{
+  calendarDate = new Date(
+    calendarDate.getFullYear(),
+    calendarDate.getMonth()+1,1
+  );
+  renderCalendar();
+});
+
+/* =====================================
+   REVISION CHECKLIST
+===================================== */
+
+function renderRevision(){
+  const list = $("revisionList");
+
+  if(!revisions.length){
+    list.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">✧</div>
+        No revision tasks yet.<br>
+        Add a topic you want to revise.
+      </div>`;
+  }else{
+    list.innerHTML = revisions.map(item=>`
+      <label class="revision-row ${item.done?"done":""}">
+        <input type="checkbox"
+          data-revision-check="${safeText(item.id)}"
+          ${item.done?"checked":""}>
+        <span>${safeText(item.text)}</span>
+        <button type="button" class="revision-delete"
+          data-revision-delete="${safeText(item.id)}"
+          aria-label="Delete revision task">×</button>
+      </label>
+    `).join("");
+  }
+
+  const completed = revisions.filter(r=>r.done).length;
+
+  $("revisionSummary").textContent = revisions.length
+    ?`${completed} of ${revisions.length} revision tasks completed.`
+    :"Your revision checklist is ready.";
+}
+
+function addRevision(){
+  const input = $("revisionInput");
+  const value = input.value.trim();
+
+  if(!value){
+    toast("Please enter a revision topic.");
+    input.focus();
+    return;
+  }
+
+  revisions.push({
+    id:"revision_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+    text:value,
+    done:false
+  });
+
+  saveRevisions();
+  input.value="";
+  renderRevision();
+  toast("Revision task added.");
+}
+
+$("addRevision").addEventListener("click",addRevision);
+
+$("revisionInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+    e.preventDefault();
+    addRevision();
+  }
+});
+
+$("revisionList").addEventListener("change",e=>{
+  const id = e.target.dataset.revisionCheck;
+  if(!id)return;
+
+  revisions = revisions.map(r=>
+    r.id===id?{...r,done:e.target.checked}:r
+  );
+
+  saveRevisions();
+  renderRevision();
+});
+
+$("revisionList").addEventListener("click",e=>{
+  const button = e.target.closest("[data-revision-delete]");
+  if(!button)return;
+
+  e.preventDefault();
+
+  const id = button.dataset.revisionDelete;
+  revisions = revisions.filter(r=>r.id!==id);
+
+  saveRevisions();
+  renderRevision();
+  toast("Revision task deleted.");
+});
+
+/* =====================================
+   ADD / EDIT MODAL
+===================================== */
+
+function openModal(exam=null){
+  $("examForm").reset();
+
+  $("editId").value = exam?.id||"";
+  $("modalTitle").textContent = exam?"Edit exam":"Add a new exam";
+  $("saveBtn").textContent = exam?"Update Exam":"Save Exam";
+
+  if(exam){
+    $("examName").value = exam.name;
+    $("subject").value = exam.subject;
+    $("examDate").value = exam.date;
+    $("priority").value = exam.priority;
+    $("totalTopics").value = exam.totalTopics;
+    $("doneTopics").value = exam.doneTopics;
+  }else{
+    $("totalTopics").value = 10;
+    $("doneTopics").value = 0;
+  }
+
+  $("modalBackdrop").classList.add("show");
+  setTimeout(()=>$("examName").focus(),100);
+}
+
+function closeModal(){
+  $("modalBackdrop").classList.remove("show");
+}
+
+$("openAdd").addEventListener("click",()=>openModal());
+$("closeModal").addEventListener("click",closeModal);
+$("cancelModal").addEventListener("click",closeModal);
+
+$("modalBackdrop").addEventListener("click",e=>{
+  if(e.target.id==="modalBackdrop")closeModal();
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeModal();
+});
+
+/* =====================================
+   SAVE EXAM
+===================================== */
+
+$("examForm").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const total = Number($("totalTopics").value);
+  const done = Number($("doneTopics").value);
+
+  if(total<1||done<0||done>total){
+    toast("Please check your topic numbers.");
+    return;
+  }
+
+  const id = $("editId").value;
+  const old = exams.find(x=>x.id===id);
+
+  const item = {
+    id:id||("exam_"+Date.now()+"_"+Math.random().toString(36).slice(2,7)),
+    name:$("examName").value.trim(),
+    subject:$("subject").value.trim(),
+    date:$("examDate").value,
+    priority:$("priority").value,
+    totalTopics:total,
+    doneTopics:done,
+    completed:old?old.completed:false
+  };
+
+  if(!item.name||!item.subject||!item.date){
+    toast("Please fill in all required fields.");
+    return;
+  }
+
+  if(old){
+    exams = exams.map(x=>x.id===id?item:x);
+    toast("Exam updated successfully.");
+  }else{
+    exams.push(item);
+    toast("Exam added successfully.");
+  }
+
+  save();
+  closeModal();
+  render();
+});
+
+/* =====================================
+   EXAM ACTIONS
+===================================== */
+
+function editExam(id){
+  const exam = exams.find(e=>e.id===id);
+  if(exam)openModal(exam);
+}
+
+function toggleComplete(id){
+  exams = exams.map(e=>
+    e.id===id?{...e,completed:!e.completed}:e
+  );
+
+  save();
+  render();
+  toast("Exam status updated.");
+}
+
+function deleteExam(id){
+  const exam = exams.find(e=>e.id===id);
+  if(!exam)return;
+
+  if(!confirm("Delete this exam from your manager?"))return;
+
+  exams = exams.filter(e=>e.id!==id);
+
+  save();
+  render();
+  toast("Exam deleted.");
+}
+
+$("examList").addEventListener("click",e=>{
+  const button = e.target.closest("[data-action]");
+  if(!button)return;
+
+  const id = button.dataset.id;
+  const action = button.dataset.action;
+
+  if(action==="edit")editExam(id);
+  if(action==="complete")toggleComplete(id);
+  if(action==="delete")deleteExam(id);
+});
+
+/* =====================================
+   FILTERS
+===================================== */
+
+document.querySelectorAll(".filter").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    activeFilter = btn.dataset.filter;
+
+    document.querySelectorAll(".filter").forEach(b=>
+      b.classList.toggle("active",b===btn)
+    );
+
+    renderExams();
+  });
+});
+
+/* =====================================
+   INITIALISE
+===================================== */
+
+render();
+
+setInterval(()=>{
+  renderStats();
+  renderCountdown();
+  renderAlerts();
+  renderExams();
+},60000);
+
+</script>
+</body>
+</html>
